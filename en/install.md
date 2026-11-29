@@ -76,6 +76,17 @@ make test       # golden tests, zevpm tests and the examples
 ./build/zevic examples/01_hello/src/Main.zev -o hello && ./hello
 ```
 
+## Use several versions (zevup)
+
+From 0.7.0 the release includes `zevup`. It installs versions and switches between them.
+
+```sh
+zevup install 0.7.0
+zevup use 0.7.0
+```
+
+Add `~/.zevic/bin` to your `PATH`. See [Tools](/en/tools/) for more.
+
 ## Check that it works
 
 ```zevic

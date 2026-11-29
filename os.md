@@ -4,7 +4,7 @@ permalink: /os/
 lead: Zevic は、ランタイムも GC も使わずにコンパイルできます。OS のカーネルやファームウェアのように、動かす土台が何もない場所で動くコードを、Zevic で書くためのモードです。
 alt: /en/os/
 ---
-> この機能は 0.6.0 から使えます。ここの例は、`examples/hello-os` として [リポジトリ](https://github.com/zevic-lang/zevic/tree/main/examples/hello-os)にあり、RISC-V のカーネルをビルドして確かめています。
+> この機能は 0.6.0 から使えます（PC 用のイメージは 0.7.0 の `zevimg`、[7 章](#o7)）。ここの例は、`examples/hello-os` として [リポジトリ](https://github.com/zevic-lang/zevic/tree/main/examples/hello-os)にあり、RISC-V のカーネルをビルドして確かめています。
 
 <div class="toc" markdown="1">
 1. [freestanding とは](#o1)
@@ -143,3 +143,20 @@ entry = "_start"
 0 での割り算など、Zevic のコードが実行時の検査で失敗する場面があります。ふつうはメッセージを出して終了しますが、OS には終了する先がありません。
 
 そこで、失敗する可能性のあるコードがあるときは、**`export "C" fn zevic_panic(msg: *U8, len: CLongLong, file: *U8, line: CInt)` を自分で書く**決まりです。UART に出す、止まる、再起動する、など、その環境にふさわしい動作を決めてください。書いていなければ、リンク時に分かります。
+
+## 7. PC で起動する: zevimg と Zevos {#o7}
+
+0.7.0 の `zevimg` は、x86_64 のカーネルを、BIOS と UEFI の両方で起動できる ISO にします。
+
+```
+zevimg setup      # ブートローダ Limine を取ってくる（一度だけ）
+zevimg build      # build/<名前>.iso
+zevimg run        # QEMU で起動
+zevimg write /dev/sdX   # USB メモリに書く
+```
+
+カーネルは、Limine のリクエストで画面（フレームバッファ）やメモリマップを受け取ります。最初の例は `examples/hello-os-x64` です。
+
+もっと大きな例が [Zevos](https://github.com/zevic-lang/zevos) です。画面のコンソール、割り込み（IDT、PIC、タイマ、キーボード）、`peek` や `poke` のあるシェル、ATA のディスクと小さなファイルシステムがあり、Zevic だけで書かれています（C を使わず、アセンブリは割り込みの入口などの数十行だけです）。リリースの ISO を `zevimg run` か QEMU で動かせます。実機での起動は、まだ確かめていません。
+
+詳しくは[ツール](/tools/)をご覧ください。
