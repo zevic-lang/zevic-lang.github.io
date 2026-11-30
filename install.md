@@ -76,6 +76,17 @@ make test       # ゴールデンテスト・zevpm のテスト・examples
 ./build/zevic examples/01_hello/src/Main.zev -o hello && ./hello
 ```
 
+## 複数のバージョンを使う（zevup）
+
+0.7.0 から、リリースに `zevup` が入っています。バージョンを入れて切り替えられます。
+
+```sh
+zevup install 0.7.0
+zevup use 0.7.0
+```
+
+`~/.zevic/bin` を `PATH` に足してください。詳しくは[ツール](/tools/)をご覧ください。
+
 ## 動作確認
 
 ```zevic

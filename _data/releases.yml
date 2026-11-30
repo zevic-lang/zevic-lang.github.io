@@ -1,3 +1,28 @@
+- version: 0.7.0
+  date: 2026-11-30
+  summary: ツールが 5 つ増えました。バージョン管理の zevup、起動できる ISO を作る zevimg、ドキュメントの zevdoc、パッケージ作りの zevpkg、エディタ向けの zevls。
+  changes:
+  - '<code>zevup</code>: Zevic のバージョンを入れて切り替えます（<code>zevup install 0.7.0</code>、<code>use</code>、<code>run</code>、<code>list-remote</code>）。プロジェクトの <code>.zevic-version</code> に対応し、SHA256 を検証します。<a href="/tools/">ツール紹介</a>'
+  - '<code>zevimg</code>: <code>--freestanding</code> のプログラムから、BIOS と UEFI の両方で起動する x86_64 の ISO を作ります（<code>zevimg build</code>）。QEMU での実行（<code>run</code>、<code>--uefi</code>、<code>--debug</code>、<code>--disk</code>）と USB への書き込み（<code>write</code>）もできます。ブートローダは Limine です'
+  - '<code>zevdoc</code>: 公開宣言の上の <code>//</code> コメントから、HTML か Markdown のドキュメントを作ります。<code>--check</code> は、コメントのない公開名を一覧にします'
+  - '<code>zevpkg</code>: ビルドしたプログラムから <code>.tar.gz</code>、<code>.zip</code>、<code>.deb</code> と <code>SHA256SUMS.txt</code> を作ります'
+  - '<code>zevls</code>: 言語サーバー（LSP）です。エラー表示、補完、ホバー、定義へのジャンプ、アウトライン、整形に対応します'
+  - '<code>zevpm check</code>: ビルドせずに、コンパイラのエラーだけを <code>file:line:col: error: メッセージ</code> の形で出します'
+  - '<code>zevic.toml</code> に、ツール用の <code>[image]</code>、<code>[doc]</code>、<code>[dist]</code> セクションが加わりました。<code>Tar.TarWriter</code> に <code>AddMode</code> が加わりました'
+  - '<a href="https://github.com/zevic-lang/zevos">Zevos</a>: Zevic で書いた小さな OS です。画面コンソール、割り込み、キーボード、<code>peek</code> / <code>poke</code> のあるシェル、再起動しても残るディスクがあります。<a href="/os/">OS を書く</a>で紹介しています'
+  - '修正: <code>examples/hello-os-x64</code> が、Limine の応答を間違った位置から読んでいて、画面に何も描いていませんでした'
+  release: true
+  summary_en: Five new tools. zevup manages versions, zevimg makes bootable ISOs, zevdoc writes documentation, zevpkg packages programs and zevls is the language server.
+  changes_en:
+  - '<code>zevup</code>: installs and switches versions of Zevic (<code>zevup install 0.7.0</code>, <code>use</code>, <code>run</code>, <code>list-remote</code>). It reads <code>.zevic-version</code> in a project and checks SHA256. See the <a href="/en/tools/">tools page</a>'
+  - '<code>zevimg</code>: makes an x86_64 ISO that boots by BIOS and by UEFI from a <code>--freestanding</code> program (<code>zevimg build</code>). It also runs it in QEMU (<code>run</code>, <code>--uefi</code>, <code>--debug</code>, <code>--disk</code>) and writes it to a USB stick (<code>write</code>). The boot loader is Limine'
+  - '<code>zevdoc</code>: writes documentation in HTML or Markdown from the <code>//</code> comments above public declarations. <code>--check</code> lists the public names that have no comment'
+  - '<code>zevpkg</code>: makes <code>.tar.gz</code>, <code>.zip</code>, <code>.deb</code> and <code>SHA256SUMS.txt</code> from a built program'
+  - '<code>zevls</code>: the language server (LSP). It gives errors, completion, hover, go to definition, the outline and formatting'
+  - '<code>zevpm check</code>: prints only the compiler''s errors, as <code>file:line:col: error: message</code>, with no build'
+  - '<code>zevic.toml</code> has the sections <code>[image]</code>, <code>[doc]</code> and <code>[dist]</code> for the tools. <code>Tar.TarWriter</code> has <code>AddMode</code>'
+  - '<a href="https://github.com/zevic-lang/zevos">Zevos</a>: a small OS written in Zevic. It has a text console, interrupts, a keyboard, a shell with <code>peek</code> and <code>poke</code>, and a disk that keeps its files across a reboot. It is shown in <a href="/en/os/">Writing an OS</a>'
+  - 'Fixed: <code>examples/hello-os-x64</code> read the answer of Limine from the wrong place and drew nothing on the screen'
 - version: 0.6.0
   date: 2026-11-28
   summary: C との境目をなくす import C と zevic bind（構造体の値渡しも C のコードなし）、OS を書くための --freestanding、Http をパッケージへ分離（破壊的変更）。

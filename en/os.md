@@ -143,3 +143,20 @@ The keys are `target`, `linker_script`, `entry`, `cflags` and `ldflags`, and all
 Zevic code can fail a run-time check, such as a division by zero. Normally it prints a message and exits, but an OS has nowhere to exit to.
 
 So when the code can fail, you must **write `export "C" fn zevic_panic(msg: *U8, len: CLongLong, file: *U8, line: CInt)` yourself**. Decide what is right for your system: print to the UART, halt, or reboot. If you do not write it, you find out at link time.
+
+## 7. Booting on a PC: zevimg and Zevos {#o7}
+
+`zevimg` of 0.7.0 turns an x86_64 kernel into an ISO that boots by BIOS and by UEFI.
+
+```
+zevimg setup      # fetch the boot loader Limine (once)
+zevimg build      # build/<Name>.iso
+zevimg run        # boot in QEMU
+zevimg write /dev/sdX   # write it to a USB stick
+```
+
+The kernel gets the screen (framebuffer) and the memory map from Limine by requests. The first example is `examples/hello-os-x64`.
+
+A bigger example is [Zevos](https://github.com/zevic-lang/zevos). It has a text console, interrupts (IDT, PIC, the timer and the keyboard), a shell with `peek` and `poke`, an ATA disk and a small file system, and it is written in Zevic alone (no C, and the assembly is a few dozen lines such as the entry of the interrupts). The ISO of a release runs with `zevimg run` or in QEMU. I have not checked that it boots on real hardware.
+
+See [Tools](/en/tools/) for more.

@@ -4,6 +4,7 @@ ja:
   - { title: 入門, url: /start/ }
   - { title: C と一緒に使う, url: /c/ }
   - { title: OS を書く, url: /os/ }
+  - { title: ツール, url: /tools/ }
   - { title: プレイグラウンド, url: /playground/ }
   - { title: 他言語から, url: /from-other-languages/ }
   - { title: リリース, url: /releases/ }
@@ -15,6 +16,7 @@ en:
   - { title: Tutorial, url: /en/start/ }
   - { title: Using C, url: /en/c/ }
   - { title: Writing an OS, url: /en/os/ }
+  - { title: Tools, url: /en/tools/ }
   - { title: Playground, url: /en/playground/ }
   - { title: From other languages, url: /en/from-other-languages/ }
   - { title: Releases, url: /en/releases/ }
