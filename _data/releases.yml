@@ -1,3 +1,20 @@
+- version: 0.8.0
+  date: 2026-12-02
+  summary: WebAssembly に対応しました（ランタイムと自前のコレクタつき）。unsafe の中でインラインアセンブラ（Unsafe.Asm）が書けます。
+  changes:
+  - '<code>zevic --target wasm32 prog.zev -o prog.wasm</code>: WebAssembly のモジュールを作ります。文字列・配列・クラスも使えます（ランタイムは <code>runtime/zevic_rt_wasm.c</code>、C ライブラリなし）。<code>module Main</code> がなければ、<code>export "C"</code> の関数をホスト（ブラウザや Node）が呼ぶライブラリになります。<a href="/wasm/">WebAssembly</a>'
+  - '<code>--freestanding --target wasm32</code>: ランタイムなしの、最小のモジュールを作ります。<code>zevpm build --target wasm32</code> は <code>build/wasm32/&lt;名前&gt;.wasm</code> に出力します'
+  - 'GC は <code>runtime/zevic_gc.h</code> の裏に隔離しました。Boehm はその 1 つの実装で、WebAssembly 用に自前のコレクタ（<code>gc_own.c</code>、保守的な mark and sweep）が入りました。将来 Boehm を自前の実装に置き換えるための準備です（提案 0018）。WebAssembly では、ホストが <code>zevic_gc_collect()</code> を呼んだときに回収します'
+  - '<code>Unsafe.Asm&lt;T&gt;("コード", "制約", 引数...)</code>: <code>unsafe</code> の中でインラインアセンブラを書けます（LLVM の書式、x86 は Intel 記法、メモリとフラグは自動で clobber）。<a href="/unsafe/">unsafe</a>'
+  - 'コンパイラのディレクトリを <code>tools/zevic1</code> から <code>tools/zevic</code> に変えました（パッケージ名は <code>Zevicc</code>）'
+  release: true
+  summary_en: WebAssembly (with a runtime and our own collector), and inline assembly (Unsafe.Asm) in unsafe.
+  changes_en:
+  - '<code>zevic --target wasm32 prog.zev -o prog.wasm</code>: makes a WebAssembly module. Strings, arrays and classes work (the runtime is <code>runtime/zevic_rt_wasm.c</code>, with no C library). Without <code>module Main</code> it is a library whose <code>export "C"</code> functions the host (a browser or Node) calls. See <a href="/en/wasm/">WebAssembly</a>'
+  - '<code>--freestanding --target wasm32</code>: a bare module without the runtime. <code>zevpm build --target wasm32</code> writes <code>build/wasm32/&lt;Name&gt;.wasm</code>'
+  - 'The GC is behind <code>runtime/zevic_gc.h</code>. Boehm is one implementation of it, and WebAssembly has our own collector (<code>gc_own.c</code>, conservative mark and sweep). This prepares replacing Boehm with our own one (proposal 0018). On WebAssembly it collects when the host calls <code>zevic_gc_collect()</code>'
+  - '<code>Unsafe.Asm&lt;T&gt;("code", "constraints", args...)</code>: inline assembly in <code>unsafe</code> (LLVM syntax, Intel syntax on x86, the memory and the flags are always clobbered). See <a href="/en/unsafe/">unsafe</a>'
+  - 'The compiler directory moved from <code>tools/zevic1</code> to <code>tools/zevic</code> (the package is <code>Zevicc</code>)'
 - version: 0.7.0
   date: 2026-11-30
   summary: ツールが 5 つ増えました。バージョン管理の zevup、起動できる ISO を作る zevimg、ドキュメントの zevdoc、パッケージ作りの zevpkg、エディタ向けの zevls。

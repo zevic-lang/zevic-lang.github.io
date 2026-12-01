@@ -206,3 +206,31 @@ true
 - The caller has to remember to call `Free`
 
 For the full rules, see "Manual memory" in the [specification](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md) and [proposal 0011](https://github.com/zevic-lang/zevic/blob/main/docs/proposals/0011-unsafe.md).
+
+## Inline assembly
+
+In `unsafe` you can write processor instructions directly (from 0.8.0).
+
+```zevic
+unsafe {
+    Unsafe.Asm<Unit>("cli", "")                                 // no interrupts
+    let cr3: U64 = Unsafe.Asm<U64>("mov $0, cr3", "=r")         // a result
+    let n: U64 = Unsafe.Asm<U64>("popcnt $0, $1", "=r,r", x)    // an operand
+}
+```
+
+- `Unsafe.Asm<T>(code, constraints, args...)`: `T` is `Unit`, a number or a pointer; the code and the constraints are string literals
+- In the code the operands are `$0` (the output), `$1` (the first input) and so on. `=r` is an output in any register, `r` an input, `{rax}` a fixed register, `0` the same register as the output, and `~{rcx}` says that the code changes a register. The syntax is LLVM's
+- On x86 the code is in Intel syntax. The memory and the flags are always counted as changed, and the code is never removed or moved
+- The code is for one architecture. It does not work on WebAssembly
+- A label gets a different name in every call: `L\${:uid}:`
+
+```zevic
+fn SumTo(n: U64) -> U64 {
+    unsafe {
+        Unsafe.Asm<U64>("xor $0, $0\nL\${:uid}:\nadd $0, $1\ndec $1\njnz L\${:uid}", "=&r,r,~{cc}", n)
+    }
+}
+```
+
+`SumTo(100)` is `5050`. The rules are in "Inline assembly" of the [specification](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md) and in [proposal 0019](https://github.com/zevic-lang/zevic/blob/main/docs/proposals/0019-inline-assembly.md).
