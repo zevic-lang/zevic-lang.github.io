@@ -206,3 +206,31 @@ true
 - `Free` は呼ぶ側が忘れずに呼びます
 
 もっと詳しい決まりは、[言語仕様](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md)の「Manual memory」と、[proposal 0011](https://github.com/zevic-lang/zevic/blob/main/docs/proposals/0011-unsafe.md) にあります。
+
+## インラインアセンブラ
+
+`unsafe` の中では、CPU の命令を直接書けます（0.8.0 から）。
+
+```zevic
+unsafe {
+    Unsafe.Asm<Unit>("cli", "")                                 // 割り込み禁止
+    let cr3: U64 = Unsafe.Asm<U64>("mov $0, cr3", "=r")         // 結果を返す
+    let n: U64 = Unsafe.Asm<U64>("popcnt $0, $1", "=r,r", x)    // 引数を渡す
+}
+```
+
+- `Unsafe.Asm<T>(コード, 制約, 引数...)` です。`T` は `Unit`・数値・ポインタで、コードと制約は文字列リテラルです
+- コードの中では、`$0`（出力）、`$1`（最初の入力）…と書きます。`=r` は任意のレジスタに出力、`r` は入力、`{rax}` は固定のレジスタ、`0` は入力と出力を同じレジスタにする指定、`~{rcx}` は壊すレジスタの宣言です。書式は LLVM のものです
+- x86 では Intel 記法で書きます。メモリとフラグは、自動で「壊れるもの」になります。コードは消されたり動かされたりしません
+- コードは 1 つのアーキテクチャ専用です。WebAssembly では使えません
+- ラベルは `L\${:uid}:` のように、呼び出しごとに違う名前にします
+
+```zevic
+fn SumTo(n: U64) -> U64 {
+    unsafe {
+        Unsafe.Asm<U64>("xor $0, $0\nL\${:uid}:\nadd $0, $1\ndec $1\njnz L\${:uid}", "=&r,r,~{cc}", n)
+    }
+}
+```
+
+`SumTo(100)` は `5050` です。決まりは[言語仕様](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md)の「Inline assembly」と、[提案 0019](https://github.com/zevic-lang/zevic/blob/main/docs/proposals/0019-inline-assembly.md) にあります。
