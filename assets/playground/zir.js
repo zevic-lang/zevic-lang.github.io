@@ -547,6 +547,7 @@
               var rt = r[0], crest = cs.slice(r[1]).trim();
               if (crest[0] === '(') { var dd = 0, ci = 0; for (; ci < crest.length; ci++) { if (crest[ci] === '(') dd++; else if (crest[ci] === ')' && --dd === 0) break; } crest = crest.slice(ci + 1).trim(); }
               m = new RegExp('^(' + NAME + ')\\((.*)\\)[^)]*$').exec(crest);
+              if (!m && /\basm\b/.test(l)) throw new Error('inline assembly (Unsafe.Asm) cannot run in the playground; build it with zevic on your machine');
               if (!m) throw new Error('unsupported call: ' + l);
               var callee = m[1], argStr = m[2];
               var argv = splitTop(argStr).filter(function (x) { return x !== ''; }).map(function (x) {

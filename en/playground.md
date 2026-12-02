@@ -22,3 +22,4 @@ Limits:
 - Running is slower than native, and a program that recurses too deeply (more than a few thousand levels) stops with "stack overflow".
 - Memory is never freed (there is no GC), so a program that keeps allocating can run out of memory and stop.
 - No C interop (`extern "C"`).
+- Inline assembly (`Unsafe.Asm`) and `.wasm` output with `--target wasm32` are not available here; use `zevic` on your machine (the compiler on this page is 0.8.0).
