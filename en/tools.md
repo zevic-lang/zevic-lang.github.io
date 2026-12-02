@@ -63,7 +63,7 @@ zevdoc --check               # lists the public names with no comment; exit code
 zevdoc --source-url https://github.com/me/proj/blob/main
 ```
 
-The HTML is one page with a filter box and a dark mode. `[doc]` in `zevic.toml` takes `title`, `source_url` and `intro`. On the standard library it gives 34 modules and 867 items.
+The HTML is one page with a filter box and a dark mode. `[doc]` in `zevic.toml` takes `title`, `source_url` and `intro`. On the standard library it gives 34 modules and 868 items; the result is published as the [API documentation](/api/).
 
 ## zevpkg: files to hand out
 

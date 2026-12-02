@@ -6,6 +6,7 @@ ja:
   - { title: OS を書く, url: /os/ }
   - { title: ツール, url: /tools/ }
   - { title: WebAssembly, url: /wasm/ }
+  - { title: API, url: /api/ }
   - { title: プレイグラウンド, url: /playground/ }
   - { title: 他言語から, url: /from-other-languages/ }
   - { title: リリース, url: /releases/ }
@@ -19,6 +20,7 @@ en:
   - { title: Writing an OS, url: /en/os/ }
   - { title: Tools, url: /en/tools/ }
   - { title: WebAssembly, url: /en/wasm/ }
+  - { title: API, url: /api/ }
   - { title: Playground, url: /en/playground/ }
   - { title: From other languages, url: /en/from-other-languages/ }
   - { title: Releases, url: /en/releases/ }
