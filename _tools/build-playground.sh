@@ -18,7 +18,7 @@ python3 - "$ZEVIC" "$OUT/stdlib.json" <<'PY'
 import json, os, sys
 root, out = sys.argv[1], sys.argv[2]
 files = {"runtime/zevic_rt.c": ""}
-base = os.path.join(root, "packages", "Zevic")
+base = os.path.join(root, "stdlib")
 for d, _, names in os.walk(base):
     for n in sorted(names):
         p = os.path.join(d, n)
