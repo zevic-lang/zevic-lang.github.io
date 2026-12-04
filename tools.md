@@ -63,7 +63,7 @@ zevdoc --check               # コメントのない公開名を一覧にして�
 zevdoc --source-url https://github.com/me/proj/blob/main
 ```
 
-HTML は、絞り込みの入力欄とダークモード付きの1つのページです。`zevic.toml` の `[doc]` に `title`、`source_url`、`intro` を書けます。標準ライブラリに使うと、34 のモジュール、868 の項目になります。その結果は、[API ドキュメント](/api/)として公開しています。
+HTML は、絞り込みの入力欄とダークモード付きの1つのページです。`zevic.toml` の `[doc]` に `title`、`source_url`、`intro` を書けます。標準ライブラリに使うと、52 のモジュール、1146 の項目になります。その結果は、[API ドキュメント](/api/)として公開しています。
 
 ## zevpkg: 配るためのファイルを作る
 
