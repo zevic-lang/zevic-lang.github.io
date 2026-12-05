@@ -53,7 +53,7 @@ fn Main() {
 ### From C / C++
 
 - No headers are needed. Declare a C function as `extern "C" { fn puts(s: CString) -> CInt }` and call it. Only C types are allowed in parameters and results, and you convert with `"hello".ToC()` or `String.FromC(p)`
-- C sources can be compiled together, as in `zevic main.zev native.c -o app`
+- C sources can be compiled together, as in `zevicc main.zev native.c -o app`
 - In the other direction, expose a Zevic function with `export "C" fn ...` and call it from C. `--emit-header` also writes a C header
 - The GC manages memory, so there is no `free` to call (for memory allocated on the C side, see "The boundary with the GC" in the specification)
 
@@ -82,7 +82,7 @@ int call_twice(int x) { return zv_double(x); }
 ```
 
 ```sh
-zevic main.zev native.c -o app && ./app
+zevicc main.zev native.c -o app && ./app
 ```
 
 ```text
@@ -116,4 +116,4 @@ zevic main.zev native.c -o app && ./app
 - You cannot `Push` / `Set` on a `let` array or Map. Make it `mut` to change it
 - Reading outside an array (`xs[10]`) is a Panic. Use `xs.Get(10)` (an `Option`) to read safely
 - It is `Main`, not `main`, and function names conventionally start with a capital letter
-- The default optimisation level is `-O0`. When measuring speed, use `zevic -O2` or `zevpm build --release`
+- The default optimisation level is `-O0`. When measuring speed, use `zevicc -O2` or `zevpm build --release`

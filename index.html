@@ -45,7 +45,7 @@ fn Main() {
 }</code></pre></div></div>
     <div>
       <h2>コンパイルして実行</h2>
-      <div class="highlighter-rouge language-sh"><div class="highlight"><pre class="highlight"><code>zevic fizzbuzz.zev -o fizzbuzz
+      <div class="highlighter-rouge language-sh"><div class="highlight"><pre class="highlight"><code>zevicc fizzbuzz.zev -o fizzbuzz
 ./fizzbuzz</code></pre></div></div>
       <p><code>if</code> や <code>match</code> は値を返す式で、最後の式が関数の戻り値です。例外も null もありません。続きは<a href="/start/">はじめての Zevic</a>で。</p>
     </div>
@@ -58,7 +58,7 @@ fn Main() {
     <ul class="facts">
       <li><b>C との境目がない</b><span><code>import C "sqlite3.h"</code> の 1 行で、C のヘッダの関数・構造体・定数が使えます。構造体の値渡しも、C のコードなしです。<a href="/c/">詳しく</a></span></li>
       <li><b>OS も書ける</b><span><code>--freestanding</code> でランタイムも GC も使わずにビルドし、カーネルを書けます。<a href="/os/">詳しく</a></span></li>
-      <li><b>セルフホスト</b><span>コンパイラ <code>zevic1</code> は Zevic で書かれ、自分自身を同じ LLVM IR にビルドできます（<code>make bootstrap</code>）。</span></li>
+      <li><b>セルフホスト</b><span>コンパイラ <code>zevicc</code> は Zevic で書かれ、自分自身を同じ LLVM IR にビルドできます（<code>make bootstrap</code>）。</span></li>
       <li><b>失敗を型で表す</b><span><code>Option</code> と <code>Result</code>、<code>?</code> 演算子。例外はなく、null もありません。</span></li>
       <li><b>型の表現力</b><span><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>、ジェネリクス、クロージャ、共用体型 <code>A | B</code>。</span></li>
       <li><b>並行処理</b><span><code>async</code> / <code>await</code>、チャネル、OS スレッド（<code>Thread.Spawn</code>）、多倍長整数 <code>BigInt</code>。</span></li>

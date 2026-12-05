@@ -9,7 +9,7 @@ lead: Makes a Zevic program into a .wasm that runs in the browser or in Node. Ev
 ## Building
 
 ```
-zevic --target wasm32 prog.zev -o prog.wasm
+zevicc --target wasm32 prog.zev -o prog.wasm
 zevpm build --target wasm32        # build/wasm32/<Name>.wasm
 ```
 

@@ -9,7 +9,7 @@ lead: Zevic のプログラムを、ブラウザや Node で動く .wasm にし�
 ## 作る
 
 ```
-zevic --target wasm32 prog.zev -o prog.wasm
+zevicc --target wasm32 prog.zev -o prog.wasm
 zevpm build --target wasm32        # build/wasm32/<名前>.wasm
 ```
 

@@ -17,7 +17,7 @@ lead: A one-page tour of the basics, for people new to programming. Every piece 
 
 ## 1. Setup {#s1}
 
-[Install Zevic](/en/install/) and check that `zevic --version` works. Programs go in files with the `.zev` extension. Any editor will do.
+[Install Zevic](/en/install/) and check that `zevicc --version` works. Programs go in files with the `.zev` extension. Any editor will do.
 
 ## 2. Hello, World {#s2}
 
@@ -36,7 +36,7 @@ fn Main() {
 Compile and run it.
 
 ```sh
-zevic hello.zev -o hello
+zevicc hello.zev -o hello
 ./hello
 ```
 

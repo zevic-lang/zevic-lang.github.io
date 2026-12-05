@@ -8,7 +8,7 @@ alt: /en/tools/
 
 | ツール | 役目 |
 | --- | --- |
-| `zevic` | コンパイラ |
+| `zevicc` | コンパイラ |
 | `zevpm` | パッケージとビルド（`build`、`run`、`test`、`check`、`get`） |
 | `zevfmt` | 整形 |
 | `zevup` | Zevic のバージョンを入れて切り替える |

@@ -85,7 +85,7 @@ stack_top:
 ビルドと実行です（`qemu-system-riscv64` が必要です）。
 
 ```sh
-zevic --freestanding --target riscv64-unknown-elf -T linker.ld --entry _start \
+zevicc --freestanding --target riscv64-unknown-elf -T linker.ld --entry _start \
     src/Main.zev native/boot.S -o kernel.elf
 qemu-system-riscv64 -machine virt -bios none -kernel kernel.elf -nographic -serial stdio
 ```

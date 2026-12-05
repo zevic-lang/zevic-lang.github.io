@@ -4,7 +4,7 @@ permalink: /c/
 lead: Zevic は「C との境目がない」ことを目指しています。C のヘッダを読み込めば、その関数・構造体・定数がそのまま Zevic から使えます。C のコードを 1 行も書かずに、sqlite や zlib のようなライブラリを呼べます。ここにあるコードは、実際にコンパイルして動かして確かめたものです。
 alt: /en/c/
 ---
-> この機能は 0.6.0 から使えます。`import C` と `zevic bind` には clang が必要です（Zevic のビルドに使うものと同じです）。
+> この機能は 0.6.0 から使えます。`import C` と `zevicc bind` には clang が必要です（Zevic のビルドに使うものと同じです）。
 
 <div class="toc" markdown="1">
 1. [考え方](#c1)
@@ -12,7 +12,7 @@ alt: /en/c/
 3. [型の対応](#c3)
 4. [構造体の値渡し](#c4)
 5. [コールバック](#c5)
-6. [zevic bind: ファイルに書き出す](#c6)
+6. [zevicc bind: ファイルに書き出す](#c6)
 7. [束縛できないもの](#c7)
 8. [OS を書くとき](#c8)
 </div>
@@ -45,7 +45,7 @@ fn Main() {
 ```
 
 ```sh
-zevic main.zev -lsqlite3 -o main
+zevicc main.zev -lsqlite3 -o main
 ./main
 ```
 
@@ -133,19 +133,19 @@ import Zevic.Unsafe
 let Transient: fn(*CVoid) -> CVoid = Unsafe.CallbackAt<fn(*CVoid) -> CVoid>(-1)
 ```
 
-## 6. zevic bind: ファイルに書き出す {#c6}
+## 6. zevicc bind: ファイルに書き出す {#c6}
 
-`import C` は、毎回コンパイル時に読み込みます。**生成されたモジュールを見たい・手で直したい**ときは、`zevic bind` でファイルに書き出せます。
+`import C` は、毎回コンパイル時に読み込みます。**生成されたモジュールを見たい・手で直したい**ときは、`zevicc bind` でファイルに書き出せます。
 
 ```sh
-zevic bind sqlite3.h --module Sqlite3 --strip-prefix sqlite3_ --strip-prefix SQLITE_ -o src/Sqlite3.zev
+zevicc bind sqlite3.h --module Sqlite3 --strip-prefix sqlite3_ --strip-prefix SQLITE_ -o src/Sqlite3.zev
 ```
 
 出力は `extern "C" { ... }` のブロックと、`struct`、`let` の定数が並ぶふつうのテキストです。構造体の値渡しがあるヘッダでは、シムの置き場所として `--shims shim.c` が必要です（`shim.c` は一緒にコンパイルします）。`-I` と `-D` は clang にそのまま渡されます。
 
 ## 7. 束縛できないもの {#c7}
 
-束縛できなかったものは、`zevic bind` が出力の最後に、理由つきで一覧にします。`import C` ではその関数が単に使えません。
+束縛できなかったものは、`zevicc bind` が出力の最後に、理由つきで一覧にします。`import C` ではその関数が単に使えません。
 
 - 可変長引数の関数（`printf` など）。通常の引数だけを取る小さな関数を、自分で `extern "C"` で宣言してください
 - 値渡しの構造体とコールバックを同時に取る関数
