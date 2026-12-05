@@ -39,7 +39,7 @@ Extract `zevic-{{ site.version }}-linux-x64.tar.gz` (`linux-arm64` for Arm) and 
 `--target` builds an executable for another OS and CPU. The names are `linux-x64`, `linux-arm64`, `macos-x64`, `macos-arm64`, `windows-x64` and `windows-arm64`.
 
 ```sh
-zevic --target windows-x64 hello.zev -o hello.exe
+zevicc --target windows-x64 hello.zev -o hello.exe
 zevpm build --target linux-arm64     # writes to build/linux-arm64/
 ```
 
@@ -49,7 +49,7 @@ You need the C headers and libraries of that system. The easiest way is [Zig](ht
 sh install.sh --with-zig             # Windows: .\install.ps1 -WithZig
 ```
 
-Zig is checked against its SHA-256 and put next to `zevic`. It is used automatically when you pass `--target`, and also when `ZEVIC_CLANG` points to `zig`. Windows targets use the MinGW ABI. The program only runs on that system, so `zevpm run` and `--test` cannot be combined with `--target`.
+Zig is checked against its SHA-256 and put next to `zevicc`. It is used automatically when you pass `--target`, and also when `ZEVIC_CLANG` points to `zig`. Windows targets use the MinGW ABI. The program only runs on that system, so `zevpm run` and `--test` cannot be combined with `--target`.
 
 ## Termux (Android)
 
@@ -71,9 +71,9 @@ You need `make` and clang 15 or newer. No C compiler is needed.
 ```sh
 git clone https://github.com/zevic-lang/zevic
 cd zevic
-make            # build/zevic, build/zevpm, build/zevfmt
+make            # build/zevicc, build/zevpm, build/zevfmt
 make test       # golden tests, zevpm tests and the examples
-./build/zevic examples/01_hello/src/Main.zev -o hello && ./hello
+./build/zevicc examples/01_hello/src/Main.zev -o hello && ./hello
 ```
 
 ## Use several versions (zevup)
@@ -100,7 +100,7 @@ fn Main() {
 ```
 
 ```sh
-zevic hello.zev -o hello
+zevicc hello.zev -o hello
 ./hello
 ```
 

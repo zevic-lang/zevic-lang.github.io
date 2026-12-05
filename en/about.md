@@ -19,24 +19,24 @@ What Zevic aims for is **no border with C**. C libraries have done more of the w
 
 - Write `import C "sqlite3.h" as Sq`, and clang reads the header: the functions, structs and constants are there to use. No C code at all ([Using C](/en/c/))
 - Functions that pass structs by value work too. The compiler writes the C shim they need
-- To edit the header's module by hand, `zevic bind` writes it to a file
+- To edit the header's module by hand, `zevicc bind` writes it to a file
 - In the other direction, `export "C"` lets C call Zevic functions
 - `--freestanding`, with no runtime and no GC, can write the kernel of an OS ([Writing an OS](/en/os/))
 
 ## How it works
 ```text
 .zev source
-  → zevic (lexing, parsing, type checking)
+  → zevicc (lexing, parsing, type checking)
   → LLVM IR (text)
   → clang ← runtime, Boehm GC, your C sources
   → executable
 ```
 
-`zevic` looks for clang in this order: `--cc`, the `ZEVIC_CLANG` environment variable, `clang` on `PATH`, and then the usual install locations such as Homebrew and `/usr/lib/llvm-*/bin`. clang 15 or newer is required.
+`zevicc` looks for clang in this order: `--cc`, the `ZEVIC_CLANG` environment variable, `clang` on `PATH`, and then the usual install locations such as Homebrew and `/usr/lib/llvm-*/bin`. clang 15 or newer is required.
 
 ## Self-hosting
 
-The compiler (`tools/zevic1/`, about 13,000 lines of Zevic) is written in Zevic itself. The LLVM IR that `zevic1` produces when it builds itself is byte-for-byte the same from one generation to the next. That IR is committed as `bootstrap/zevic.ll`, so you can build the compiler from scratch with **clang alone**.
+The compiler (`tools/zevicc/`, about 13,000 lines of Zevic) is written in Zevic itself. The LLVM IR that `zevicc` produces when it builds itself is byte-for-byte the same from one generation to the next. That IR is committed as `bootstrap/zevic.ll`, so you can build the compiler from scratch with **clang alone**.
 
 The first implementation was written in C ([zevic-c](https://github.com/zevic-lang/zevic-c), now archived).
 
@@ -44,9 +44,9 @@ The first implementation was written in C ([zevic-c](https://github.com/zevic-la
 
 | Tool | Purpose |
 | --- | --- |
-| `zevic` | The compiler: `zevic hello.zev -o hello` |
+| `zevicc` | The compiler: `zevicc hello.zev -o hello` |
 | `zevpm` | Packages, builds and tests: `zevpm new`, `run`, `test`, `get`, `build --release` |
-| `zevic bind` | Writes a Zevic module from a C header: `zevic bind sqlite3.h -o src/Sqlite3.zev` |
+| `zevicc bind` | Writes a Zevic module from a C header: `zevicc bind sqlite3.h -o src/Sqlite3.zev` |
 | `zevfmt` | Formatter: `zevfmt -w .` rewrites files, `zevfmt -check .` verifies them |
 
 ## Standard library
@@ -59,7 +59,7 @@ HTTP left the standard library in 0.6.0 and is now in packages. The client is th
 
 ## Status
 
-Version {{ site.version }}. Types, `struct` / `class` / `enum`, union types, `interface`, generics, closures, `defer`, the GC, C interop (`import C`, `zevic bind`), `--freestanding`, `test` blocks, `async` / `await`, `zevpm` and the standard library all work. The language is still in development, so the specification will keep changing. See the [releases](/en/releases/) and the [language specification](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md).
+Version {{ site.version }}. Types, `struct` / `class` / `enum`, union types, `interface`, generics, closures, `defer`, the GC, C interop (`import C`, `zevicc bind`), `--freestanding`, `test` blocks, `async` / `await`, `zevpm` and the standard library all work. The language is still in development, so the specification will keep changing. See the [releases](/en/releases/) and the [language specification](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md).
 
 The specification itself is written in English.
 

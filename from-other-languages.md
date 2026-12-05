@@ -53,7 +53,7 @@ fn Main() {
 ### C / C++ から
 
 - ヘッダーは要りません。C の関数は `extern "C" { fn puts(s: CString) -> CInt }` と宣言して呼びます。パラメーターと戻り値に使えるのは C の型だけで、`"hello".ToC()` や `String.FromC(p)` で変換します
-- C のソースは `zevic main.zev native.c -o app` のように、一緒にコンパイルできます
+- C のソースは `zevicc main.zev native.c -o app` のように、一緒にコンパイルできます
 - 逆に、Zevic の関数は `export "C" fn ...` で C から呼べます。`--emit-header` で C のヘッダーも作れます
 - メモリは GC が管理します。`free` を呼ぶ必要はありません（C 側で確保したものの扱いは仕様書の「GC との境目」を参照）
 
@@ -82,7 +82,7 @@ int call_twice(int x) { return zv_double(x); }
 ```
 
 ```sh
-zevic main.zev native.c -o app && ./app
+zevicc main.zev native.c -o app && ./app
 ```
 
 ```text
@@ -116,4 +116,4 @@ zevic main.zev native.c -o app && ./app
 - `let` の配列・Map には `Push` / `Set` できません。変更するなら `mut` にします
 - 配列の範囲外アクセス（`xs[10]`）は Panic です。安全に読むなら `xs.Get(10)`（`Option`）
 - `main` ではなく `Main`、関数名は大文字始まりが慣例です
-- 既定の最適化は `-O0` です。速度を測るときは `zevic -O2` か `zevpm build --release`
+- 既定の最適化は `-O0` です。速度を測るときは `zevicc -O2` か `zevpm build --release`

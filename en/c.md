@@ -4,7 +4,7 @@ permalink: /en/c/
 alt: /c/
 lead: Zevic aims for "no border with C". Read a C header, and its functions, structs and constants are there to use from Zevic. You can call libraries such as sqlite and zlib without writing a line of C. Every piece of code here was compiled and run to check it.
 ---
-> This feature is available from 0.6.0. `import C` and `zevic bind` need clang (the same one Zevic uses to build).
+> This feature is available from 0.6.0. `import C` and `zevicc bind` need clang (the same one Zevic uses to build).
 
 <div class="toc" markdown="1">
 1. [The idea](#c1)
@@ -12,7 +12,7 @@ lead: Zevic aims for "no border with C". Read a C header, and its functions, str
 3. [How types map](#c3)
 4. [Structs by value](#c4)
 5. [Callbacks](#c5)
-6. [zevic bind: write it to a file](#c6)
+6. [zevicc bind: write it to a file](#c6)
 7. [What cannot be bound](#c7)
 8. [Writing an OS](#c8)
 </div>
@@ -45,7 +45,7 @@ fn Main() {
 ```
 
 ```sh
-zevic main.zev -lsqlite3 -o main
+zevicc main.zev -lsqlite3 -o main
 ./main
 ```
 
@@ -133,19 +133,19 @@ import Zevic.Unsafe
 let Transient: fn(*CVoid) -> CVoid = Unsafe.CallbackAt<fn(*CVoid) -> CVoid>(-1)
 ```
 
-## 6. zevic bind: write it to a file {#c6}
+## 6. zevicc bind: write it to a file {#c6}
 
-`import C` reads the header every time you compile. When you want to **see the generated module, or edit it by hand**, `zevic bind` writes it to a file.
+`import C` reads the header every time you compile. When you want to **see the generated module, or edit it by hand**, `zevicc bind` writes it to a file.
 
 ```sh
-zevic bind sqlite3.h --module Sqlite3 --strip-prefix sqlite3_ --strip-prefix SQLITE_ -o src/Sqlite3.zev
+zevicc bind sqlite3.h --module Sqlite3 --strip-prefix sqlite3_ --strip-prefix SQLITE_ -o src/Sqlite3.zev
 ```
 
 The output is plain text: an `extern "C" { ... }` block, then `struct`s and `let` constants. For a header with structs by value, `--shims shim.c` says where the shims go (compile `shim.c` with the program). `-I` and `-D` go to clang as they are.
 
 ## 7. What cannot be bound {#c7}
 
-What cannot be bound is listed, with the reason, at the end of the output of `zevic bind`. With `import C` the function is simply not there.
+What cannot be bound is listed, with the reason, at the end of the output of `zevicc bind`. With `import C` the function is simply not there.
 
 - variadic functions (such as `printf`). Declare a small function that takes only fixed arguments with `extern "C"` yourself
 - a function that takes a callback and a struct by value together

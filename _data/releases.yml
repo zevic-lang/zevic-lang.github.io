@@ -1,3 +1,20 @@
+- version: 0.9.0
+  date: 2026-12-05
+  summary: コンパイラのコマンドが zevicc になり、標準ライブラリが stdlib/ に移り、18 個のモジュールが増えました。自前の GC が既定になりました。
+  changes:
+  - 'コンパイラのコマンド名が <code>zevicc</code> になりました（以前は <code>zevic</code>）。言語名、環境変数 <code>ZEVIC_*</code>、<code>zevic.toml</code>、ほかのツールの名前は変わりません。<code>zevup</code> は当面 <code>zevic</code> を <code>zevicc</code> へのリンクとして残します'
+  - '標準ライブラリを <code>stdlib/Zevic/&lt;モジュール&gt;/&lt;モジュール&gt;.zev</code> の構成に移しました（以前は <code>packages/Zevic/src/</code>）。インストール後も <code>packages/</code> の代わりに <code>stdlib/</code> になります。プログラムには影響しません'
+  - '標準ライブラリに 18 個のモジュールを追加しました: <code>Bits</code>、<code>Bitset</code>、<code>Deque</code>、<code>Heap</code>、<code>Lru</code>、<code>Semver</code>、<code>Uuid</code>、<code>Url</code>、<code>Glob</code>、<code>Ini</code>、<code>Utf16</code>、<code>Html</code>、<code>Stats</code>、<code>Diff</code>、<code>Ansi</code>、<code>Table</code>、<code>Rational</code>、<code>Template</code>。すべて Zevic で書かれています'
+  - '既存のモジュールにも追加しました: <code>Encoding</code>（Base32、<code>Hexdump</code>）、<code>Digest</code>（MD5、SHA-1、SHA-384、SHA-512、FNV-1a、HMAC-SHA-1/512）、<code>Time</code>（<code>FormatDuration</code>、<code>ParseDuration</code>）'
+  - '自前のコレクタが、Linux・Windows・macOS で既定になりました（<code>runtime/gc_own.c</code>）。並列マーク、スレッドごとのキャッシュ、回収頻度の自動調整、空きメモリの OS への返却に対応しています。<code>--gc boehm</code> で Boehm に戻せます'
+  release: true
+  summary_en: The compiler is called zevicc, the standard library moved to stdlib/ and has 18 new modules, and our own GC is the default.
+  changes_en:
+  - 'The compiler''s command is <code>zevicc</code> now (it was <code>zevic</code>). The language, the <code>ZEVIC_*</code> variables, <code>zevic.toml</code> and the names of the other tools stay. <code>zevup</code> keeps <code>zevic</code> as a link to <code>zevicc</code> for now'
+  - 'The standard library moved to <code>stdlib/Zevic/&lt;Module&gt;/&lt;Module&gt;.zev</code> (it was <code>packages/Zevic/src/</code>). An installation has <code>stdlib/</code> instead of <code>packages/</code>. Programs are not affected'
+  - '18 new standard library modules: <code>Bits</code>, <code>Bitset</code>, <code>Deque</code>, <code>Heap</code>, <code>Lru</code>, <code>Semver</code>, <code>Uuid</code>, <code>Url</code>, <code>Glob</code>, <code>Ini</code>, <code>Utf16</code>, <code>Html</code>, <code>Stats</code>, <code>Diff</code>, <code>Ansi</code>, <code>Table</code>, <code>Rational</code>, <code>Template</code>. All are written in Zevic'
+  - 'More in existing modules: <code>Encoding</code> (Base32, <code>Hexdump</code>), <code>Digest</code> (MD5, SHA-1, SHA-384, SHA-512, FNV-1a, HMAC-SHA-1/512), <code>Time</code> (<code>FormatDuration</code>, <code>ParseDuration</code>)'
+  - 'Our own collector is the default on Linux, Windows and macOS (<code>runtime/gc_own.c</code>): parallel marking, per-thread caches, tuning of how often it collects, and giving free memory back to the system. <code>--gc boehm</code> goes back to Boehm'
 - version: 0.8.0
   date: 2026-12-02
   summary: WebAssembly に対応しました（ランタイムと自前のコレクタつき）。unsafe の中でインラインアセンブラ（Unsafe.Asm）が書けます。

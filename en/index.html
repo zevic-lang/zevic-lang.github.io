@@ -47,7 +47,7 @@ fn Main() {
 }</code></pre></div></div>
     <div>
       <h2>Compile and run</h2>
-      <div class="highlighter-rouge language-sh"><div class="highlight"><pre class="highlight"><code>zevic fizzbuzz.zev -o fizzbuzz
+      <div class="highlighter-rouge language-sh"><div class="highlight"><pre class="highlight"><code>zevicc fizzbuzz.zev -o fizzbuzz
 ./fizzbuzz</code></pre></div></div>
       <p><code>if</code> and <code>match</code> are expressions that return values, and the last expression is the function's result. There are no exceptions and no null. Continue with the <a href="/en/start/">tutorial</a>.</p>
     </div>
@@ -60,7 +60,7 @@ fn Main() {
     <ul class="facts">
       <li><b>No border with C</b><span>One line, <code>import C "sqlite3.h"</code>, and the functions, structs and constants of a C header are yours, structs by value included, with no C code. <a href="/en/c/">More</a></span></li>
       <li><b>Writes an OS too</b><span><code>--freestanding</code> builds with no runtime and no GC, so you can write a kernel. <a href="/en/os/">More</a></span></li>
-      <li><b>Self-hosted</b><span>The compiler <code>zevic1</code> is written in Zevic and builds itself to the same LLVM IR (<code>make bootstrap</code>).</span></li>
+      <li><b>Self-hosted</b><span>The compiler <code>zevicc</code> is written in Zevic and builds itself to the same LLVM IR (<code>make bootstrap</code>).</span></li>
       <li><b>Failures are types</b><span><code>Option</code> and <code>Result</code>, and the <code>?</code> operator. No exceptions, no null.</span></li>
       <li><b>Expressive types</b><span><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>, generics, closures and union types <code>A | B</code>.</span></li>
       <li><b>Concurrency</b><span><code>async</code> / <code>await</code>, channels, OS threads (<code>Thread.Spawn</code>) and arbitrary-precision <code>BigInt</code>.</span></li>

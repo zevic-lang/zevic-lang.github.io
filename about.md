@@ -19,7 +19,7 @@ Zevic が目指しているのは、**C との境目がないこと**です。C 
 
 - `import C "sqlite3.h" as Sq` と書くと、clang がヘッダを読み、関数・構造体・定数がそのまま使えます。C のコードは 1 行も要りません（[C と一緒に使う](/c/)）
 - 構造体を値で受け渡す関数も使えます。必要な C のシムは、コンパイラが自分で書きます
-- ヘッダを手で直したいときは、`zevic bind` でモジュールをファイルに書き出せます
+- ヘッダを手で直したいときは、`zevicc bind` でモジュールをファイルに書き出せます
 - 逆向きの `export "C"` で、Zevic の関数を C から呼ぶこともできます
 - ランタイムも GC も使わない `--freestanding` で、OS のカーネルも書けます（[OS を書く](/os/)）
 
@@ -37,7 +37,7 @@ Zevic が目指しているのは、**C との境目がないこと**です。C 
 
 ## セルフホスト
 
-コンパイラ（`tools/zevic1/`、約 13,000 行の Zevic）は Zevic 自身で書かれています。`zevic1` が自分自身をビルドして得た LLVM IR は、世代を重ねてもバイト単位で同じです。この IR は `bootstrap/zevic.ll` としてリポジトリに入っており、**clang だけ**でコンパイラを一から作れます。
+コンパイラ（`tools/zevicc/`、約 13,000 行の Zevic）は Zevic 自身で書かれています。`zevicc` が自分自身をビルドして得た LLVM IR は、世代を重ねてもバイト単位で同じです。この IR は `bootstrap/zevic.ll` としてリポジトリに入っており、**clang だけ**でコンパイラを一から作れます。
 
 最初の実装は C で書かれていました（[zevic-c](https://github.com/zevic-lang/zevic-c)、現在はアーカイブ）。
 
@@ -45,9 +45,9 @@ Zevic が目指しているのは、**C との境目がないこと**です。C 
 
 | ツール | 役割 |
 | --- | --- |
-| `zevic` | コンパイラ。`zevic hello.zev -o hello` |
+| `zevicc` | コンパイラ。`zevicc hello.zev -o hello` |
 | `zevpm` | パッケージ・ビルド・テスト。`zevpm new` `run` `test` `get` `build --release` |
-| `zevic bind` | C のヘッダから Zevic のモジュールを書き出す。`zevic bind sqlite3.h -o src/Sqlite3.zev` |
+| `zevicc bind` | C のヘッダから Zevic のモジュールを書き出す。`zevicc bind sqlite3.h -o src/Sqlite3.zev` |
 | `zevfmt` | 整形。`zevfmt -w .` で書き換え、`zevfmt -check .` で検査 |
 
 ## 標準ライブラリ
@@ -60,7 +60,7 @@ HTTP は 0.6.0 で標準ライブラリから外れ、パッケージになり�
 
 ## 現在の状況
 
-バージョン {{ site.version }}。型、`struct` / `class` / `enum`、共用体型、`interface`、ジェネリクス、クロージャ、`defer`、GC、C との連携（`import C`、`zevic bind`）、`--freestanding`、`test` ブロック、`async` / `await`、`zevpm` と標準ライブラリが動作しています。開発中の言語なので、仕様は今後も変わります。詳しくは[リリース](/releases/)と[言語仕様](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md)をご覧ください。
+バージョン {{ site.version }}。型、`struct` / `class` / `enum`、共用体型、`interface`、ジェネリクス、クロージャ、`defer`、GC、C との連携（`import C`、`zevicc bind`）、`--freestanding`、`test` ブロック、`async` / `await`、`zevpm` と標準ライブラリが動作しています。開発中の言語なので、仕様は今後も変わります。詳しくは[リリース](/releases/)と[言語仕様](https://github.com/zevic-lang/zevic/blob/main/docs/spec/zevic-spec.md)をご覧ください。
 
 ## ライセンス
 

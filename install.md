@@ -39,7 +39,7 @@ LLVM（`LLVM.LLVM`）も一緒に入ります。リンクには Visual Studio Bu
 `--target` で、別の OS・CPU 向けの実行ファイルを作れます。名前は `linux-x64`、`linux-arm64`、`macos-x64`、`macos-arm64`、`windows-x64`、`windows-arm64` です。
 
 ```sh
-zevic --target windows-x64 hello.zev -o hello.exe
+zevicc --target windows-x64 hello.zev -o hello.exe
 zevpm build --target linux-arm64     # build/linux-arm64/ に出力
 ```
 
@@ -71,9 +71,9 @@ export PATH="$PWD/build:$PATH"
 ```sh
 git clone https://github.com/zevic-lang/zevic
 cd zevic
-make            # build/zevic, build/zevpm, build/zevfmt
+make            # build/zevicc, build/zevpm, build/zevfmt
 make test       # ゴールデンテスト・zevpm のテスト・examples
-./build/zevic examples/01_hello/src/Main.zev -o hello && ./hello
+./build/zevicc examples/01_hello/src/Main.zev -o hello && ./hello
 ```
 
 ## 複数のバージョンを使う（zevup）
@@ -100,7 +100,7 @@ fn Main() {
 ```
 
 ```sh
-zevic hello.zev -o hello
+zevicc hello.zev -o hello
 ./hello
 ```
 

@@ -8,7 +8,7 @@ lead: Zevic has small tools besides the compiler. They are all in the release, a
 
 | Tool | What it does |
 | --- | --- |
-| `zevic` | the compiler |
+| `zevicc` | the compiler |
 | `zevpm` | packages and builds (`build`, `run`, `test`, `check`, `get`) |
 | `zevfmt` | the formatter |
 | `zevup` | installs and switches versions of Zevic |

@@ -17,7 +17,7 @@ alt: /en/start/
 
 ## 1. 準備 {#s1}
 
-[インストール](/install/)を済ませ、`zevic --version` が動くことを確かめてください。プログラムは `.zev` という拡張子のファイルに書きます。エディターは何でも構いません。
+[インストール](/install/)を済ませ、`zevicc --version` が動くことを確かめてください。プログラムは `.zev` という拡張子のファイルに書きます。エディターは何でも構いません。
 
 ## 2. Hello, World {#s2}
 
@@ -36,7 +36,7 @@ fn Main() {
 コンパイルして実行します。
 
 ```sh
-zevic hello.zev -o hello
+zevicc hello.zev -o hello
 ./hello
 ```
 

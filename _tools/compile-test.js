@@ -11,7 +11,7 @@ function walk(dir, base, out) {
 (async () => {
   const [zw, rw, home, src] = process.argv.slice(2);
   const files = { '/zhome/runtime/zevic_rt.c': '' };
-  walk(path.join(home, 'packages/Zevic'), '/zhome/packages/Zevic', files);
+  walk(path.join(home, 'stdlib'), '/zhome/stdlib', files);
   files['/work/main.zev'] = fs.readFileSync(src);
   const dec = new TextDecoder(); let cerr = '';
   const w = makeWasi({ args: ['zevic', '--emit-ll', '/work/main.zev', '-o', '/work/main.ll'], env: { ZEVIC_HOME: '/zhome' }, files, preopens: ['/zhome', '/work'],

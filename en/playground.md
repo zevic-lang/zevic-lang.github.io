@@ -13,7 +13,7 @@ l_output: Output
 ---
 The code is compiled and run inside your browser. "Share link" puts the code after the `#` of the URL, so nothing is stored on a server.
 
-What runs here is the real `zevic` compiler (built for WebAssembly) and its standard library. Compiling takes a few tens of milliseconds.
+What runs here is the real `zevicc` compiler (built for WebAssembly) and its standard library. Compiling takes a few tens of milliseconds.
 
 Limits:
 
@@ -22,4 +22,4 @@ Limits:
 - Running is slower than native, and a program that recurses too deeply (more than a few thousand levels) stops with "stack overflow".
 - Memory is never freed (there is no GC), so a program that keeps allocating can run out of memory and stop.
 - No C interop (`extern "C"`).
-- Inline assembly (`Unsafe.Asm`) and `.wasm` output with `--target wasm32` are not available here; use `zevic` on your machine (the compiler on this page is 0.8.0).
+- Inline assembly (`Unsafe.Asm`) and `.wasm` output with `--target wasm32` are not available here; use `zevicc` on your machine (the compiler on this page is 0.8.0).
