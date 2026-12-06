@@ -1,3 +1,18 @@
+- version: 0.9.1
+  date: 2026-12-06
+  summary: Printf と Text.Format の書式指定子を整理し、標準ライブラリに 9 個のモジュールを追加しました。
+  changes:
+  - '<code>Printf</code>、<code>Eprintf</code>、<code>Text.Format</code> の書式指定子を 1 つの表にまとめました。新しく <code>%b</code>（2 進）、<code>%t</code>（<code>Bool</code>）、<code>%v</code>（型に合った表示）が使えます。<code>%d</code> は型で符号を決めるので、大きな <code>U64</code> が負で出るバグが直りました。<code>%x</code>、<code>%X</code>、<code>%o</code> は型の幅で出します（<code>I32</code> の -1 は <code>ffffffff</code>）。<code>%u</code> と <code>%{Type}</code> は非推奨で、警告つきで動きます'
+  - '標準ライブラリに 9 個のモジュールを追加しました: <code>Seq</code>（配列の窓・組み合わせ・転置など）、<code>Fmt</code>（<code>1.5 KiB</code>、<code>1,234,567</code>、<code>2 hours ago</code> など）、<code>Cache</code>（期限つきキャッシュ）、<code>Retry</code>、<code>Bench</code>、<code>Id</code>（ULID、NanoId）、<code>Yaml</code>、<code>Markdown</code>、<code>Config</code>（JSON・YAML・TOML・INI・環境変数・引数を重ねる設定）。<code>Http</code> は標準に入れず、<code>curl</code> と <code>httpd</code> のパッケージを使います'
+  - '<code>Option</code> と <code>Result</code> に <code>Map</code>、<code>AndThen</code>、<code>Filter</code>、<code>Or</code>、<code>OrElse</code>、<code>UnwrapOrElse</code>、<code>Expect</code>（<code>Result</code> には <code>MapErr</code>、<code>Ok</code>、<code>Err</code> も）を追加しました'
+  - 'コレクタがオブジェクトに 1 バイトの余白を足さなくなり、420 万ノードの木が 202 MB から 134 MB になりました。<code>ZEVIC_GC_STATS=1</code> で回収の回数と時間を表示します'
+  release: true
+  summary_en: The format specifiers of Printf and Text.Format are one table, and the standard library has 9 new modules.
+  changes_en:
+  - 'The format specifiers of <code>Printf</code>, <code>Eprintf</code> and <code>Text.Format</code> are one table. New: <code>%b</code> (binary), <code>%t</code> (<code>Bool</code>) and <code>%v</code> (the notation that fits the type). <code>%d</code> shows an integer as its type says, so a large <code>U64</code> is no longer shown as negative. <code>%x</code>, <code>%X</code> and <code>%o</code> show the bits of the type''s width (-1 of <code>I32</code> is <code>ffffffff</code>). <code>%u</code> and <code>%{Type}</code> are deprecated and work with a warning'
+  - '9 new standard library modules: <code>Seq</code> (windows, combinations, transpose, ...), <code>Fmt</code> (<code>1.5 KiB</code>, <code>1,234,567</code>, <code>2 hours ago</code>, ...), <code>Cache</code> (entries that expire), <code>Retry</code>, <code>Bench</code>, <code>Id</code> (ULID, NanoId), <code>Yaml</code>, <code>Markdown</code> and <code>Config</code> (JSON, YAML, TOML, INI, environment and arguments in layers). There is no <code>Http</code> in the standard library: use the <code>curl</code> and <code>httpd</code> packages'
+  - '<code>Option</code> and <code>Result</code> have <code>Map</code>, <code>AndThen</code>, <code>Filter</code>, <code>Or</code>, <code>OrElse</code>, <code>UnwrapOrElse</code>, <code>Expect</code> (and <code>MapErr</code>, <code>Ok</code>, <code>Err</code> on <code>Result</code>)'
+  - 'The collector no longer pads objects with a byte: a tree of 4.2 million nodes takes 134 MB instead of 202 MB. <code>ZEVIC_GC_STATS=1</code> prints the number of collections and their time'
 - version: 0.9.0
   date: 2026-12-05
   summary: コンパイラのコマンドが zevicc になり、標準ライブラリが stdlib/ に移り、18 個のモジュールが増えました。自前の GC が既定になりました。
