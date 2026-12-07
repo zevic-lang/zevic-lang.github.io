@@ -1,3 +1,14 @@
+- version: 0.10.0
+  date: 2026-12-07
+  summary: シフト演算子を拡張し(<code>&gt;&gt;&gt;</code>、任意の整数型のシフト量)、標準ライブラリに 10 個のモジュールを追加しました。
+  changes:
+  - 'シフトのシフト量が任意の整数型になりました（以前は <code>I32</code> のみ）。<code>&gt;&gt;&gt;</code> と <code>&gt;&gt;&gt;=</code> は符号つき整数でも論理シフトします: <code>(-16_I32) &gt;&gt;&gt; 28</code> は <code>15</code> です。<code>zevfmt</code> も対応しました'
+  - '標準ライブラリに 10 個のモジュールを追加しました: <code>Parse</code>（パーサコンビネータ）、<code>Schema</code>（JSON の形の検証。違反をパスつきで全部返します）、<code>Unit</code>（<code>10MB</code>、<code>2h30m</code>）、<code>Mime</code>、<code>Cookie</code>、<code>Color</code>、<code>Prop</code>（プロパティテスト）、<code>Metrics</code>（Prometheus 形式）、<code>Cron</code>、<code>Pretty</code>（幅に合わせる整形出力）'
+  release: true
+  summary_en: Shifts are extended (<code>&gt;&gt;&gt;</code>, any integer type for the amount) and the standard library has 10 new modules.
+  changes_en:
+  - 'The shift amount can be of any integer type (it had to be <code>I32</code>). <code>&gt;&gt;&gt;</code> and <code>&gt;&gt;&gt;=</code> shift logically also a signed integer: <code>(-16_I32) &gt;&gt;&gt; 28</code> is <code>15</code>. <code>zevfmt</code> formats them'
+  - '10 new standard library modules: <code>Parse</code> (parser combinators), <code>Schema</code> (checks the shape of JSON and reports every violation with its path), <code>Unit</code> (<code>10MB</code>, <code>2h30m</code>), <code>Mime</code>, <code>Cookie</code>, <code>Color</code>, <code>Prop</code> (property testing), <code>Metrics</code> (Prometheus format), <code>Cron</code> and <code>Pretty</code> (a pretty printer that fits a width)'
 - version: 0.9.1
   date: 2026-12-06
   summary: Printf と Text.Format の書式指定子を整理し、標準ライブラリに 9 個のモジュールを追加しました。
