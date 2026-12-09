@@ -1,3 +1,20 @@
+- version: 0.11.0
+  date: 2026-12-09
+  summary: 1.0 の前に済ませる言語の変更です。<code>Main</code> が <code>Result</code> を返せ、文字列補間に書式が付き、<code>*p</code> が使えます。破壊的変更があります。
+  changes:
+  - '<code>fn Main() -&gt; Result&lt;Unit, Error&gt;</code> が書けます。<code>Err</code> は標準エラーに <code>error: メッセージ</code> と出て終了コード 1 になるので、<code>Main</code> で <code>?</code> が使えます'
+  - '文字列補間に書式が付きました: <code>"${price:8.2}"</code>、<code>"${n:05}"</code>、<code>"${flags:08b}"</code>。<code>Printf</code> の書式から <code>%</code> を除いたものです'
+  - '<code>unsafe</code> の中で <code>*p</code> でポインタの中身を読み書きできます（<code>*p = 3</code>、<code>*p += 1</code>）'
+  - '<b>破壊的変更:</b> 外側の変数と同じ名前は宣言できません（シャドーイング禁止）。<code>is</code> はキーワードになりました。<code>%u</code> と <code>%{Type}</code> は削除しました。<code>ErrorKind</code> の <code>match</code> には <code>_ =&gt;</code> が必要です。<code>Bitset.Size</code> は <code>Capacity</code>、<code>Seq.ProductOf</code> は <code>Multiply</code> になり、<code>Seq.SumF</code> は <code>Stats.Sum</code> に統一しました'
+  - '標準ライブラリの <code>ErrorKind</code> と、エラー文の書き方を仕様書の規則に揃えました（読めない文字列は <code>Parse</code>、構造の違いは <code>InvalidFormat</code>、範囲外は <code>OutOfRange</code>）。仕様書に命名規則の節が加わりました'
+  release: true
+  summary_en: Language changes before 1.0. <code>Main</code> can return a <code>Result</code>, string interpolation takes formats, and <code>*p</code> works. There are breaking changes.
+  changes_en:
+  - '<code>fn Main() -&gt; Result&lt;Unit, Error&gt;</code> is allowed. An <code>Err</code> is written to stderr as <code>error: message</code> and the exit code is 1, so <code>?</code> works in <code>Main</code>'
+  - 'String interpolation takes a format: <code>"${price:8.2}"</code>, <code>"${n:05}"</code>, <code>"${flags:08b}"</code>. It is the <code>Printf</code> format without the <code>%</code>'
+  - 'In <code>unsafe</code>, <code>*p</code> reads and writes through a pointer (<code>*p = 3</code>, <code>*p += 1</code>)'
+  - '<b>Breaking:</b> a name cannot hide a variable of an outer scope (no shadowing). <code>is</code> is a keyword. <code>%u</code> and <code>%{Type}</code> are removed. A <code>match</code> on <code>ErrorKind</code> needs <code>_ =&gt;</code>. <code>Bitset.Size</code> is <code>Capacity</code>, <code>Seq.ProductOf</code> is <code>Multiply</code>, and <code>Seq.SumF</code> is gone in favor of <code>Stats.Sum</code>'
+  - 'The <code>ErrorKind</code> of the standard library and the style of its error messages follow the rules of the specification (an unreadable text is <code>Parse</code>, a wrong structure is <code>InvalidFormat</code>, out of range is <code>OutOfRange</code>). The specification has a new section of naming rules'
 - version: 0.10.0
   date: 2026-12-07
   summary: シフト演算子を拡張し(<code>&gt;&gt;&gt;</code>、任意の整数型のシフト量)、標準ライブラリに 10 個のモジュールを追加しました。
