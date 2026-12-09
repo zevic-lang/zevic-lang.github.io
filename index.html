@@ -6,17 +6,37 @@ alt: /en/
 ---
 <section class="hero">
   <div class="wrap">
-    <div>
-      <p class="ver">v{{ site.version }}</p>
-      <h1>C のコードをそのまま使える、<br>小さなネイティブ言語。</h1>
-      <p class="lead">C との境目はありません。ヘッダを <code>import C</code> するだけで、C のライブラリがそのまま使えます。Zevic は、ソースを LLVM IR に変換し、clang で機械語にします。型は必ず書き、失敗は <code>Result</code> で返し、メモリは GC が管理します。コンパイラは Zevic 自身で書かれています。</p>
+    <div class="hero-text">
+      <p class="ver"><a href="/releases/">v{{ site.version }}</a></p>
+      <h1>C との境目がない、<br>小さなネイティブ言語。</h1>
+      <p class="lead">ヘッダを <code>import C</code> するだけで、C のライブラリがそのまま使えます。ソースを LLVM IR に変換して clang で機械語にします。型は必ず書き、失敗は <code>Result</code> で返し、メモリは GC が管理します。</p>
       <div class="btns">
         <a class="btn primary" href="/start/">はじめてみる</a>
-        <a class="btn" href="/install/">インストール</a>
-        <a class="btn" href="/about/">Zevic とは</a>
+        <a class="btn" href="/playground/">ブラウザで試す</a>
+        <a class="btn quiet" href="/install/">インストール</a>
       </div>
     </div>
-    <img class="logo" src="/assets/img/logo.png" alt="Zevic のロゴ: Z の文字を金色と青の二匹の龍が囲んでいる" width="240" height="240">
+    <figure class="seam" aria-label="C のヘッダの関数を、そのまま Zevic から呼ぶ例">
+      <div class="side-c">
+        <figcaption>sqlite3.h</figcaption>
+<pre><code>const char *sqlite3_libversion(void);
+
+#define SQLITE_OK    0
+#define SQLITE_ROW   100
+#define SQLITE_DONE  101</code></pre>
+      </div>
+      <div class="side-z">
+        <figcaption>main.zev</figcaption>
+<div class="highlighter-rouge language-zevic"><div class="highlight"><pre class="highlight"><code>import C "sqlite3.h" as Sq strip "sqlite3_", "SQLITE_"
+import Zevic.Console
+
+fn Main() {
+    let v: CString = Sq.Libversion()
+    Console.Println("SQLite ${String.FromC(v)}")
+    Console.Println("${Sq.SqliteOk} ${Sq.Row} ${Sq.Done}")
+}</code></pre></div></div>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -55,23 +75,36 @@ fn Main() {
 <section class="block">
   <div class="wrap">
     <h2>特長</h2>
-    <ul class="facts">
-      <li><b>C との境目がない</b><span><code>import C "sqlite3.h"</code> の 1 行で、C のヘッダの関数・構造体・定数が使えます。構造体の値渡しも、C のコードなしです。<a href="/c/">詳しく</a></span></li>
-      <li><b>OS も書ける</b><span><code>--freestanding</code> でランタイムも GC も使わずにビルドし、カーネルを書けます。<a href="/os/">詳しく</a></span></li>
-      <li><b>セルフホスト</b><span>コンパイラ <code>zevicc</code> は Zevic で書かれ、自分自身を同じ LLVM IR にビルドできます（<code>make bootstrap</code>）。</span></li>
-      <li><b>失敗を型で表す</b><span><code>Option</code> と <code>Result</code>、<code>?</code> 演算子。例外はなく、null もありません。</span></li>
-      <li><b>型の表現力</b><span><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>、ジェネリクス、クロージャ、共用体型 <code>A | B</code>。</span></li>
-      <li><b>並行処理</b><span><code>async</code> / <code>await</code>、チャネル、OS スレッド（<code>Thread.Spawn</code>）、多倍長整数 <code>BigInt</code>。</span></li>
-      <li><b><a href="/api/">標準ライブラリ</a></b><span><code>Fs</code> <code>Json</code> <code>Net</code> <code>Regex</code> <code>Csv</code> <code>Toml</code> <code>DateTime</code> <code>Zip</code> <code>Cli</code> など 30 以上のモジュール。</span></li>
-      <li><b>道具</b><span>パッケージ・ビルドの <code>zevpm</code>、整形の <code>zevfmt</code>、<code>test</code> ブロックによるテスト。</span></li>
-      <li><b>GC 付き</b><span>Boehm GC を同梱。メモリ管理を意識せずに書けます。</span></li>
-    </ul>
+    <div class="fgroup">
+      <h3>C とつなぐ</h3>
+      <dl>
+        <dt>C との境目がない</dt><dd><code>import C "sqlite3.h"</code> の 1 行で、C のヘッダの関数・構造体・定数が使えます。構造体の値渡しも C のコードなしです。 <a href="/c/">詳しく</a></dd>
+        <dt>OS も書ける</dt><dd><code>--freestanding</code> でランタイムも GC も使わずにビルドし、カーネルを書けます。 <a href="/os/">詳しく</a></dd>
+        <dt>セルフホスト</dt><dd>コンパイラ <code>zevicc</code> は Zevic で書かれ、自分自身を同じ LLVM IR にビルドできます。</dd>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <h3>書きやすい</h3>
+      <dl>
+        <dt>失敗を型で表す</dt><dd><code>Option</code> と <code>Result</code>、<code>?</code> 演算子。例外も null もありません。</dd>
+        <dt>型の表現力</dt><dd><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>、ジェネリクス、クロージャ、共用体型 <code>A | B</code>。</dd>
+        <dt>並行処理</dt><dd><code>async</code> / <code>await</code>、チャネル、OS スレッド、多倍長整数 <code>BigInt</code>。</dd>
+        <dt>GC 付き</dt><dd>Boehm GC を同梱。メモリ管理を意識せずに書けます。</dd>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <h3>すぐ使える</h3>
+      <dl>
+        <dt>標準ライブラリ</dt><dd><code>Fs</code> <code>Json</code> <code>Net</code> <code>Regex</code> <code>Csv</code> <code>Toml</code> <code>DateTime</code> <code>Zip</code> <code>Cli</code> など 30 以上のモジュール。 <a href="/api/">詳しく</a></dd>
+        <dt>道具</dt><dd>パッケージ・ビルドの <code>zevpm</code>、整形の <code>zevfmt</code>、<code>test</code> ブロックによるテスト。 <a href="/tools/">詳しく</a></dd>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <h2>最新のお知らせ</h2>
+    <h2>お知らせ</h2>
     <ul class="rel">
     {% assign posts = site.posts | where: "lang", page.lang %}
     {% for post in posts limit:3 %}
@@ -81,6 +114,6 @@ fn Main() {
       </li>
     {% endfor %}
     </ul>
-    <p><a href="/blog/">ブログをすべて見る →</a></p>
+    <p><a href="/blog/">ブログをすべて見る</a></p>
   </div>
 </section>

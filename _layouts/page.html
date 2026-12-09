@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-<div class="wrap prose-wrap">
+<div class="wrap docs">
+  {% include sidebar.html %}
   <article class="prose">
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
