@@ -2,7 +2,7 @@
 :root{
   --bg:#f6f7fb; --panel:#fff; --bg2:#eceef7; --fg:#0b1330; --muted:#566079; --line:#dde1ee;
   --gold:#d99a06; --gold-ink:#7a5200; --blue:#1b3fb8; --link:#1a3db0; --accent-fg:#fff;
-  --code-bg:#0c1530; --code-fg:#e6e9f5;
+  --code-bg:#0c1530; --code-line:#0c1530; --code-fg:#e6e9f5;
   --c-kw:#ffc23d; --c-ty:#8fb0ff; --c-str:#9fe0a8; --c-num:#ff9f7a; --c-cm:#7c86a8; --c-fn:#e6e9f5; --c-mac:#d4a5ff;
   --head-h:56px;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
@@ -11,12 +11,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#070e22; --panel:#0d1832; --bg2:#12204a; --fg:#e8ecf8; --muted:#97a3c2; --line:#1d2b52;
-    --gold:#f0b72a; --gold-ink:#f0b72a; --link:#8fb0ff; --accent-fg:#070e22; --code-bg:#0a1330;
+    --gold:#f0b72a; --gold-ink:#f0b72a; --link:#8fb0ff; --accent-fg:#070e22; --code-bg:#12214a; --code-line:#2c4079;
   }
 }
 :root[data-theme="dark"]{
   --bg:#070e22; --panel:#0d1832; --bg2:#12204a; --fg:#e8ecf8; --muted:#97a3c2; --line:#1d2b52;
-  --gold:#f0b72a; --gold-ink:#f0b72a; --link:#8fb0ff; --accent-fg:#070e22; --code-bg:#0a1330;
+  --gold:#f0b72a; --gold-ink:#f0b72a; --link:#8fb0ff; --accent-fg:#070e22; --code-bg:#12214a; --code-line:#2c4079;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 16px)}
@@ -105,7 +105,7 @@ section.block h2{font-size:1.45rem;margin:0 0 22px;line-height:1.4}
 
 /* code */
 pre,div.highlighter-rouge{margin:16px 0}
-div.highlighter-rouge,pre.plain{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+div.highlighter-rouge,pre.plain{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:12px;overflow:hidden}
 div.highlighter-rouge .highlight{background:none;margin:0}
 pre{background:none;color:var(--code-fg);padding:14px 18px;overflow:auto;line-height:1.7;font-size:.9rem;tab-size:4;margin:0}
 pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
@@ -116,7 +116,7 @@ pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
 .codewrap{position:relative}
 .copy{position:absolute;right:8px;top:8px;font-size:.75rem;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:2px 8px;cursor:pointer}
 .copy:hover{background:rgba(255,255,255,.22)}
-.out{background:var(--bg2)!important;color:var(--fg)!important;border-style:dashed!important}
+.out{background:var(--bg2)!important;color:var(--fg)!important;border:1px dashed var(--muted)!important}
 .out pre,.out code{color:var(--fg)!important}
 .out:before{content:"出力";display:block;font:600 .72rem/1 var(--sans);color:var(--muted);padding:10px 16px 0}
 .out pre{padding-top:6px}
