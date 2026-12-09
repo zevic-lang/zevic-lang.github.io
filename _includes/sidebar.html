@@ -1,0 +1,11 @@
+{% assign nav = site.data.nav[page.lang] %}
+<nav class="side" aria-label="{{ site.data.i18n[page.lang].menu }}">
+  {% for g in nav.groups %}
+  <p class="gt">{{ g.title }}</p>
+  <ul>
+    {% for item in g.items %}
+    <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</nav>

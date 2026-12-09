@@ -1,28 +1,61 @@
+# top: the links of the header. groups: the sidebar of the documentation pages.
 ja:
-  - { title: 概要, url: /about/ }
-  - { title: インストール, url: /install/ }
-  - { title: 入門, url: /start/ }
-  - { title: C と一緒に使う, url: /c/ }
-  - { title: OS を書く, url: /os/ }
-  - { title: ツール, url: /tools/ }
-  - { title: WebAssembly, url: /wasm/ }
-  - { title: API, url: /api/ }
-  - { title: プレイグラウンド, url: /playground/ }
-  - { title: 他言語から, url: /from-other-languages/ }
-  - { title: リリース, url: /releases/ }
-  - { title: ブログ, url: /blog/ }
-  - { title: 開発者, url: /developers/ }
+  top:
+    - { title: 入門, url: /start/ }
+    - { title: ドキュメント, url: /about/ }
+    - { title: API, url: /api/ }
+    - { title: プレイグラウンド, url: /playground/ }
+    - { title: ブログ, url: /blog/ }
+  groups:
+    - title: はじめる
+      items:
+        - { title: Zevic とは, url: /about/ }
+        - { title: インストール, url: /install/ }
+        - { title: 入門, url: /start/ }
+        - { title: 他の言語から, url: /from-other-languages/ }
+    - title: 使いこなす
+      items:
+        - { title: C と一緒に使う, url: /c/ }
+        - { title: 手動メモリと unsafe, url: /unsafe/ }
+        - { title: OS を書く, url: /os/ }
+        - { title: WebAssembly, url: /wasm/ }
+        - { title: ツール, url: /tools/ }
+    - title: 調べる
+      items:
+        - { title: 標準ライブラリ API, url: /api/ }
+        - { title: プレイグラウンド, url: /playground/ }
+    - title: プロジェクト
+      items:
+        - { title: リリース・開発状況, url: /releases/ }
+        - { title: ブログ, url: /blog/ }
+        - { title: 開発者, url: /developers/ }
 en:
-  - { title: About, url: /en/about/ }
-  - { title: Install, url: /en/install/ }
-  - { title: Tutorial, url: /en/start/ }
-  - { title: Using C, url: /en/c/ }
-  - { title: Writing an OS, url: /en/os/ }
-  - { title: Tools, url: /en/tools/ }
-  - { title: WebAssembly, url: /en/wasm/ }
-  - { title: API, url: /api/ }
-  - { title: Playground, url: /en/playground/ }
-  - { title: From other languages, url: /en/from-other-languages/ }
-  - { title: Releases, url: /en/releases/ }
-  - { title: Blog, url: /en/blog/ }
-  - { title: Developers, url: /en/developers/ }
+  top:
+    - { title: Tutorial, url: /en/start/ }
+    - { title: Docs, url: /en/about/ }
+    - { title: API, url: /api/ }
+    - { title: Playground, url: /en/playground/ }
+    - { title: Blog, url: /en/blog/ }
+  groups:
+    - title: Get started
+      items:
+        - { title: About Zevic, url: /en/about/ }
+        - { title: Install, url: /en/install/ }
+        - { title: Tutorial, url: /en/start/ }
+        - { title: From other languages, url: /en/from-other-languages/ }
+    - title: Go further
+      items:
+        - { title: Using C, url: /en/c/ }
+        - { title: Manual memory and unsafe, url: /en/unsafe/ }
+        - { title: Writing an OS, url: /en/os/ }
+        - { title: WebAssembly, url: /en/wasm/ }
+        - { title: Tools, url: /en/tools/ }
+    - title: Look up
+      items:
+        - { title: Standard library API, url: /api/ }
+        - { title: Playground, url: /en/playground/ }
+    - title: Project
+      items:
+        - { title: Releases and status, url: /en/releases/ }
+        - { title: Blog, url: /en/blog/ }
+        - { title: Developers, url: /en/developers/ }

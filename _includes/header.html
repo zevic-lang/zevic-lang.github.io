@@ -1,15 +1,26 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign nav = site.data.nav[page.lang] %}
 <header class="site-header">
   <div class="wrap bar">
-    {% assign t = site.data.i18n[page.lang] %}
-    <a class="brand" href="{{ t.home_url }}"><img src="/assets/img/icon-192.png" alt="" width="36" height="36"><span>Zevic</span></a>
-    <button class="nav-toggle" aria-label="{{ t.menu }}" aria-expanded="false" aria-controls="nav">{{ t.menu }}</button>
-    <nav id="nav" class="nav">
-      {% for item in site.data.nav[page.lang] %}
-      <a href="{{ item.url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    <a class="brand" href="{{ t.home_url }}"><img src="/assets/img/icon-192.png" alt="" width="32" height="32"><span>Zevic</span></a>
+    <nav class="top" aria-label="{{ t.menu }}">
+      {% for item in nav.top %}
+      <a href="{{ item.url }}"{% if page.url contains item.url %} aria-current="true"{% endif %}>{{ item.title }}</a>
       {% endfor %}
+    </nav>
+    <div class="tools">
       <a class="ext" href="{{ site.repo }}">GitHub</a>
       <a class="lang" href="{{ page.alt | default: t.alt_home }}" hreflang="{% if page.lang == 'ja' %}en{% else %}ja{% endif %}" lang="{% if page.lang == 'ja' %}en{% else %}ja{% endif %}">{{ t.lang_name }}</a>
-      <button class="theme-toggle" aria-label="{{ t.theme_title }}" title="{{ t.theme_title }}">{{ t.theme }}</button>
-    </nav>
+      <button class="theme-toggle" type="button" aria-label="{{ t.theme_title }}" title="{{ t.theme_title }}">{{ t.theme }}</button>
+      <button class="nav-toggle" type="button" aria-label="{{ t.menu }}" aria-expanded="false" aria-controls="drawer">{{ t.menu }}</button>
+    </div>
   </div>
+  <nav id="drawer" class="drawer" aria-label="{{ t.menu }}" hidden>
+    <div class="wrap">
+      {% for g in nav.groups %}
+      <p class="gt">{{ g.title }}</p>
+      {% for item in g.items %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+      {% endfor %}
+    </div>
+  </nav>
 </header>

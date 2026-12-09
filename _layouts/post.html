@@ -2,11 +2,11 @@
 layout: default
 ---
 {% assign t = site.data.i18n[page.lang] %}
-<div class="wrap prose-wrap">
+<div class="wrap post-wrap">
   <article class="prose">
-    <p class="muted"><a href="{% if page.lang == 'en' %}/en/blog/{% else %}/blog/{% endif %}">{{ t.back_blog }}</a></p>
+    <p class="back"><a href="{% if page.lang == 'en' %}/en/blog/{% else %}/blog/{% endif %}">{{ t.back_blog }}</a></p>
     <h1 class="page-title">{{ page.title }}</h1>
-    <p class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.date_fmt }}</time></p>
+    <p class="muted date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.date_fmt }}</time></p>
     {{ content }}
   </article>
 </div>

@@ -5,20 +5,39 @@ permalink: /en/
 alt: /
 description: Zevic is a small, easy-to-write native language that uses C code as it is.
 ---
-
 <section class="hero">
   <div class="wrap">
-    <div>
-      <p class="ver">v{{ site.version }}</p>
-      <h1>A small native language<br>that uses C code as it is.</h1>
-      <p class="lead">There is no border with C: <code>import C</code> a header and the C library is yours. Zevic turns source code into LLVM IR and lets clang produce the machine code. Types are always written, failures come back as a <code>Result</code>, and a GC manages memory. The compiler is written in Zevic itself.</p>
+    <div class="hero-text">
+      <p class="ver"><a href="/en/releases/">v{{ site.version }}</a></p>
+      <h1>No border with C.<br>A small native language.</h1>
+      <p class="lead"><code>import C</code> a header and the C library is yours. Zevic turns source into LLVM IR and lets clang make the machine code. Types are always written, failures come back as a <code>Result</code>, and a GC manages memory.</p>
       <div class="btns">
         <a class="btn primary" href="/en/start/">Get started</a>
-        <a class="btn" href="/en/install/">Install</a>
-        <a class="btn" href="/en/about/">About Zevic</a>
+        <a class="btn" href="/en/playground/">Try in the browser</a>
+        <a class="btn quiet" href="/en/install/">Install</a>
       </div>
     </div>
-    <img class="logo" src="/assets/img/logo.png" alt="The Zevic logo: a gold dragon and a blue dragon circling the letter Z" width="240" height="240">
+    <figure class="seam" aria-label="A function of a C header, called from Zevic as it is">
+      <div class="side-c">
+        <figcaption>sqlite3.h</figcaption>
+<pre><code>const char *sqlite3_libversion(void);
+
+#define SQLITE_OK    0
+#define SQLITE_ROW   100
+#define SQLITE_DONE  101</code></pre>
+      </div>
+      <div class="side-z">
+        <figcaption>main.zev</figcaption>
+<div class="highlighter-rouge language-zevic"><div class="highlight"><pre class="highlight"><code>import C "sqlite3.h" as Sq strip "sqlite3_", "SQLITE_"
+import Zevic.Console
+
+fn Main() {
+    let v: CString = Sq.Libversion()
+    Console.Println("SQLite ${String.FromC(v)}")
+    Console.Println("${Sq.SqliteOk} ${Sq.Row} ${Sq.Done}")
+}</code></pre></div></div>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -57,23 +76,36 @@ fn Main() {
 <section class="block">
   <div class="wrap">
     <h2>Features</h2>
-    <ul class="facts">
-      <li><b>No border with C</b><span>One line, <code>import C "sqlite3.h"</code>, and the functions, structs and constants of a C header are yours, structs by value included, with no C code. <a href="/en/c/">More</a></span></li>
-      <li><b>Writes an OS too</b><span><code>--freestanding</code> builds with no runtime and no GC, so you can write a kernel. <a href="/en/os/">More</a></span></li>
-      <li><b>Self-hosted</b><span>The compiler <code>zevicc</code> is written in Zevic and builds itself to the same LLVM IR (<code>make bootstrap</code>).</span></li>
-      <li><b>Failures are types</b><span><code>Option</code> and <code>Result</code>, and the <code>?</code> operator. No exceptions, no null.</span></li>
-      <li><b>Expressive types</b><span><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>, generics, closures and union types <code>A | B</code>.</span></li>
-      <li><b>Concurrency</b><span><code>async</code> / <code>await</code>, channels, OS threads (<code>Thread.Spawn</code>) and arbitrary-precision <code>BigInt</code>.</span></li>
-      <li><b><a href="/api/">Standard library</a></b><span><code>Fs</code> <code>Json</code> <code>Net</code> <code>Regex</code> <code>Csv</code> <code>Toml</code> <code>DateTime</code> <code>Zip</code> <code>Cli</code> and more: over 30 modules.</span></li>
-      <li><b>Tools</b><span><code>zevpm</code> for packages and builds, <code>zevfmt</code> for formatting, and <code>test</code> blocks for testing.</span></li>
-      <li><b>Garbage collected</b><span>The Boehm GC is bundled, so you can write code without thinking about memory management.</span></li>
-    </ul>
+    <div class="fgroup">
+      <h3>Connect to C</h3>
+      <dl>
+        <dt>No border with C</dt><dd>One line, <code>import C "sqlite3.h"</code>, and the functions, structs and constants of a C header are yours, structs by value included, with no C code. <a href="/en/c/">More</a></dd>
+        <dt>Writes an OS too</dt><dd><code>--freestanding</code> builds with no runtime and no GC, so you can write a kernel. <a href="/en/os/">More</a></dd>
+        <dt>Self-hosted</dt><dd>The compiler <code>zevicc</code> is written in Zevic and builds itself to the same LLVM IR.</dd>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <h3>Easy to write</h3>
+      <dl>
+        <dt>Failures are types</dt><dd><code>Option</code> and <code>Result</code>, and the <code>?</code> operator. No exceptions, no null.</dd>
+        <dt>Expressive types</dt><dd><code>struct</code> / <code>class</code> / <code>enum</code> / <code>interface</code>, generics, closures and union types <code>A | B</code>.</dd>
+        <dt>Concurrency</dt><dd><code>async</code> / <code>await</code>, channels, OS threads and arbitrary-precision <code>BigInt</code>.</dd>
+        <dt>Garbage collected</dt><dd>The Boehm GC is bundled, so you can write code without thinking about memory management.</dd>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <h3>Ready to use</h3>
+      <dl>
+        <dt>Standard library</dt><dd><code>Fs</code> <code>Json</code> <code>Net</code> <code>Regex</code> <code>Csv</code> <code>Toml</code> <code>DateTime</code> <code>Zip</code> <code>Cli</code> and more: over 30 modules. <a href="/api/">More</a></dd>
+        <dt>Tools</dt><dd><code>zevpm</code> for packages and builds, <code>zevfmt</code> for formatting, and <code>test</code> blocks for testing. <a href="/en/tools/">More</a></dd>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <h2>Latest news</h2>
+    <h2>News</h2>
     <ul class="rel">
     {% assign posts = site.posts | where: "lang", page.lang %}
     {% for post in posts limit:3 %}
@@ -83,6 +115,6 @@ fn Main() {
       </li>
     {% endfor %}
     </ul>
-    <p><a href="/en/blog/">All posts →</a></p>
+    <p><a href="/en/blog/">All posts</a></p>
   </div>
 </section>

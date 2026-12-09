@@ -3,9 +3,9 @@
   var doc = document;
 
   // ---- menu and theme ----
-  var nt = doc.querySelector(".nav-toggle"), nav = doc.getElementById("nav");
+  var nt = doc.querySelector(".nav-toggle"), nav = doc.getElementById("drawer");
   if (nt && nav) nt.addEventListener("click", function () {
-    var o = nav.classList.toggle("open"); nt.setAttribute("aria-expanded", o);
+    var o = nav.hasAttribute("hidden"); nav.toggleAttribute("hidden", !o); nt.setAttribute("aria-expanded", o);
   });
   var tt = doc.querySelector(".theme-toggle");
   if (tt) tt.addEventListener("click", function () {
@@ -16,6 +16,18 @@
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
+
+  // ---- the headings of this page, under its entry in the sidebar ----
+  var cur = doc.querySelector(".side a[aria-current]");
+  var hs = doc.querySelectorAll(".prose h2[id]");
+  if (cur && hs.length > 1) {
+    var ul = doc.createElement("ul"); ul.className = "sub";
+    hs.forEach(function (h) {
+      var li = doc.createElement("li"), a = doc.createElement("a");
+      a.href = "#" + h.id; a.textContent = h.textContent.replace(/^\d+\.\s*/, ""); li.appendChild(a); ul.appendChild(li);
+    });
+    cur.parentNode.appendChild(ul);
+  }
 
   // ---- Zevic highlighter ----
   var KW = "module import as fn let mut class struct enum interface static Self extern export if else while loop for in match return break continue defer async await true false this test params".split(" ");
@@ -62,7 +74,7 @@
   });
 
   // ---- short inline code is never split across lines (e.g. at the hyphens of --emit-header) ----
-  doc.querySelectorAll(".prose :not(pre) > code, .facts code, .hero code").forEach(function (c) {
+  doc.querySelectorAll(".prose :not(pre) > code, .fgroup code, .hero code").forEach(function (c) {
     if (c.textContent.length <= 30) c.classList.add("nb");
   });
 

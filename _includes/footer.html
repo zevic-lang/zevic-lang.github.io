@@ -1,17 +1,23 @@
 {% assign t = site.data.i18n[page.lang] %}
+{% assign nav = site.data.nav[page.lang] %}
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <strong>Zevic</strong> {{ site.version }}<br>
-        <span class="muted">{{ t.license }}</span>
-      </div>
-      <div>
-        <a href="{{ site.repo }}">zevic</a> ・ <a href="{{ site.github_org }}/zevic-c">zevic-c ({{ t.archived }})</a> ・ <a href="{{ site.github_org }}/examples">examples</a>
-      </div>
-      <div>
-        <a href="/feed.xml">{{ t.feed }}</a> ・ <a href="{{ site.repo }}/blob/main/docs/spec/zevic-spec.md">{{ t.spec }}</a>
-      </div>
+  <div class="wrap foot">
+    <div class="about">
+      <a class="brand" href="{{ t.home_url }}"><img src="/assets/img/icon-192.png" alt="" width="28" height="28"><span>Zevic {{ site.version }}</span></a>
+      <p>{{ t.license }}</p>
+    </div>
+    {% for g in nav.groups %}{% if forloop.index != 3 %}
+    <div>
+      <p class="gt">{{ g.title }}</p>
+      {% for item in g.items %}<a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
+    </div>
+    {% endif %}{% endfor %}
+    <div>
+      <p class="gt">GitHub</p>
+      <a href="{{ site.repo }}">zevic</a>
+      <a href="{{ site.github_org }}/examples">examples</a>
+      <a href="{{ site.repo }}/blob/main/docs/spec/zevic-spec.md">{{ t.spec }}</a>
+      <a href="/feed.xml">{{ t.feed }}</a>
     </div>
   </div>
 </footer>
