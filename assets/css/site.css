@@ -104,10 +104,10 @@ section.block h2{font-size:1.45rem;margin:0 0 22px;line-height:1.4}
 @media (max-width:900px){.fgroup{grid-template-columns:minmax(0,1fr);gap:12px}.fgroup dl{grid-template-columns:minmax(0,1fr);gap:2px}.fgroup dd{margin-bottom:12px}}
 
 /* code */
-pre,div.highlighter-rouge{margin:16px 0}
-div.highlighter-rouge,pre.plain{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-left:4px solid var(--gold);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(0,0,0,.5)}
-div.highlighter-rouge .highlight{background:none;margin:0}
-pre{background:none;color:var(--code-fg);padding:14px 18px;overflow:auto;line-height:1.7;font-size:.9rem;tab-size:4;margin:0}
+/* every code box brings its own background, so the text never depends on the page colour */
+pre,div.highlighter-rouge,figure.highlight{margin:16px 0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-left:4px solid var(--gold);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(0,0,0,.5)}
+div.highlighter-rouge pre,figure.highlight pre,div.highlighter-rouge .highlight,.seam pre{background:none;border:0;border-radius:0;box-shadow:none;margin:0}
+pre{padding:14px 18px;overflow:auto;line-height:1.7;font-size:.9rem;tab-size:4}
 pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
 :not(pre)>code{background:var(--bg2);border-radius:5px;padding:.1em .38em;font-size:.86em;margin:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 :not(pre)>code.nb{white-space:nowrap}
