@@ -1,3 +1,16 @@
+- version: 0.11.1
+  date: 2026-12-14
+  summary: 標準ライブラリに <code>Zevic.NdArray</code>(NumPy 風)と <code>Zevic.Sim</code>(SimPy 風)を追加しました。言語は変わりません。
+  changes:
+  - '<code>Zevic.NdArray</code>: 形を持つ数の配列。<code>Zeros</code>、<code>Arange</code>、<code>Linspace</code>、<code>Reshape</code>、<code>Transpose</code>、<code>MatMul</code>、<code>Dot</code>、<code>SumAxis</code>、要素ごとの演算、行ベクトルを各行に足す計算、<code>Det</code>、<code>Inverse</code>、<code>Solve</code>、<code>Var</code>、<code>Std</code>、<code>CumSum</code>、<code>Concat</code>、<code>VStack</code>、乱数'
+  - '<code>Zevic.Sim</code>: 離散イベントシミュレーション。<code>Environment</code>(時計と <code>Schedule</code>)、<code>Resource</code>(稼働率と平均待ち行列長つき)、<code>Container</code>、<code>Store&lt;T&gt;</code>、<code>Monitor</code>、<code>Every</code>、<code>Exponential</code>、<code>Steps</code>。ジェネレータが無いので、プロセスは関数のつながりで書きます'
+  - '将来のバックエンドの主役を LLVM から Raicho に移す方針を README と plan に書きました(日程は未定)'
+  release: true
+  summary_en: Two new standard library modules, <code>Zevic.NdArray</code> (like NumPy) and <code>Zevic.Sim</code> (like SimPy). The language does not change.
+  changes_en:
+  - '<code>Zevic.NdArray</code>: an array of numbers with a shape. <code>Zeros</code>, <code>Arange</code>, <code>Linspace</code>, <code>Reshape</code>, <code>Transpose</code>, <code>MatMul</code>, <code>Dot</code>, <code>SumAxis</code>, elementwise operations, a vector added to every row, <code>Det</code>, <code>Inverse</code>, <code>Solve</code>, <code>Var</code>, <code>Std</code>, <code>CumSum</code>, <code>Concat</code>, <code>VStack</code>, random numbers'
+  - '<code>Zevic.Sim</code>: discrete-event simulation. <code>Environment</code> (the clock and <code>Schedule</code>), <code>Resource</code> (with its utilization and average queue length), <code>Container</code>, <code>Store&lt;T&gt;</code>, <code>Monitor</code>, <code>Every</code>, <code>Exponential</code> and <code>Steps</code>. There are no generators, so a process is written as a chain of functions'
+  - 'The README and the plan say that the main backend is to move from LLVM to Raicho (no date is set)'
 - version: 0.11.0
   date: 2026-12-09
   summary: 1.0 の前に済ませる言語の変更です。<code>Main</code> が <code>Result</code> を返せ、文字列補間に書式が付き、<code>*p</code> が使えます。破壊的変更があります。
