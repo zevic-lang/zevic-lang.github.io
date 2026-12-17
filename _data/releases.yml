@@ -1,3 +1,16 @@
+- version: 0.11.2
+  date: 2026-12-17
+  summary: 小文字で始まる名前のモジュールが、親モジュールだけから import できる非公開モジュールになりました。
+  changes:
+  - '<code>Server.internal</code> のように、2 つ目以降の名前が小文字で始まるモジュールは、親の <code>Server</code> とその下のモジュールからだけ import できます。ほかから import するとエラーです。小文字で始まる関数や変数がモジュールの外から見えないのと同じ決まりです'
+  - '<code>zevdoc</code> は非公開モジュールを API ドキュメントに出しません'
+  - '言語仕様の「module」の項を、この決まりに合わせて直しました。標準ライブラリと 0.11.1 のプログラムは、そのままビルドできます'
+  release: true
+  summary_en: A module whose name starts with a lower-case letter is now private to its parent module.
+  changes_en:
+  - 'A module whose second or later name part starts with a lower-case letter, such as <code>Server.internal</code>, can be imported only from its parent <code>Server</code> and the modules below it. Any other import is an error, in the same way that a lower-case function or variable is not visible outside its module'
+  - '<code>zevdoc</code> does not list private modules in the API documentation'
+  - 'The "module" section of the language specification now says so. The standard library and programs of 0.11.1 build as they are'
 - version: 0.11.1
   date: 2026-12-14
   summary: 標準ライブラリに <code>Zevic.NdArray</code>(NumPy 風)と <code>Zevic.Sim</code>(SimPy 風)を追加しました。言語は変わりません。
