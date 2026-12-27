@@ -1,3 +1,18 @@
+- version: 0.12.0
+  date: 2026-12-27
+  summary: 実験的な 2 つ目のバックエンド Raicho と、Zevic で書いたガベージコレクタを追加しました。どちらも既定では使われません。
+  changes:
+  - '<code>zevicc --backend raicho</code> は <a href="https://github.com/raicho-ir/raicho">Raicho</a> の IR を書き、<code>raicho cc</code> と rcc でビルドします。LLVM も clang も要りません。rcc と raicho はサブモジュール <code>third_party/rcc</code> にあります。既定は今までどおり LLVM です'
+  - 'コンパイラを LLVM なしでビルドできます。<code>bootstrap/rch/</code> が Raicho IR のコンパイラで、<code>make bootstrap-rch</code> がそこからシードを作り、同じ IR を書くことを確かめます'
+  - '<code>--gc zevic</code> は、Zevic で書いた保守的なマーク&amp;スイープのコレクタ <code>runtime/zgc/Gc.zev</code> をリンクします。Linux でスレッドに対応しています。コンパイラが自分自身をコンパイルすると <code>gc_own.c</code> の約 1.8 倍遅く、golden テストはすべて通ります'
+  - '<code>Unsafe.Slot</code>、<code>Unsafe.TlsSlot</code>、ポインタのアトミックメソッド(<code>AtomicLoad</code>、<code>AtomicCas</code> など)と <code>Unsafe.Fence</code> を追加しました(提案 0020)。<code>unsafe</code> の中だけで使えます'
+  release: true
+  summary_en: An experimental second backend (Raicho) and a garbage collector written in Zevic. Neither is the default.
+  changes_en:
+  - '<code>zevicc --backend raicho</code> writes <a href="https://github.com/raicho-ir/raicho">Raicho</a> IR and builds with <code>raicho cc</code> and rcc, without LLVM or clang. rcc and raicho come as the submodule <code>third_party/rcc</code>. LLVM is still the default'
+  - 'The compiler can be built with no LLVM: <code>bootstrap/rch/</code> is the compiler as Raicho IR, and <code>make bootstrap-rch</code> builds a seed from it and checks that it writes the same IR'
+  - '<code>--gc zevic</code> links <code>runtime/zgc/Gc.zev</code>, a conservative mark and sweep collector written in Zevic. It supports threads on Linux, is about 1.8 times slower than <code>gc_own.c</code> when the compiler compiles itself, and passes every golden test'
+  - 'Added <code>Unsafe.Slot</code>, <code>Unsafe.TlsSlot</code>, atomic pointer methods (<code>AtomicLoad</code>, <code>AtomicCas</code>, ...) and <code>Unsafe.Fence</code> (proposal 0020), usable only inside <code>unsafe</code>'
 - version: 0.11.2
   date: 2026-12-17
   summary: 小文字で始まる名前のモジュールが、親モジュールだけから import できる非公開モジュールになりました。
